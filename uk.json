@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-PRIN-56-2026",
+  "date": "2026-12-01",
+  "type": "",
+  "title": "ASDA recalls various Exceptional by ASDA frozen products because of inadequate cooking instructions",
+  "product": "Exceptional by ASDA Sea Bream Fillets with a Tomato & Herb Sauce; Exceptional by ASDA Yellowfin Sole Fillets with a Lemon, Parsley & Pepper Butter",
+  "reason": "The products may be undercooked after following the pack’s cooking instructions, which makes the products unsafe to eat.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-prin-56-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-55-2026",
   "date": "2026-11-26",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "THIS Isn’t Chicken Plant-Based Sea-Salt & Black per Pepper Pieces; THIS Isn’t Chicken Plant-Based Tikka Pieces; THIS Isn’t Chicken Plant-Based Goujons with breadcrumbs",
   "reason": "The affected products have been labelled with incorrect ’Use by” dates of 12 February 2022 and may be unsafe to eat after the intended ‘Use-by’ dates of 12 February 2020.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-07-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-06-2020",
-  "date": "2020-02-07",
-  "type": "",
-  "title": "Happy Hounds is recalling a range of its frozen raw dog food products because they may pose a risk to health",
-  "product": "Raw Diced Chicken Dog Food; Raw Chicken & Tripe Dog Food; Raw Chicken & Beef Dog Food; Raw Chicken Dog Food; Raw Chicken Dog Food; Raw Chicken Wing Tips; Raw Tripe; Raw Liver; Raw Minced Chicken & Tripe Dog Food; Raw Chicken Drumsticks",
-  "reason": "Happy Hounds is recalling a range of its frozen raw dog food products on a precautionary basis as they may pose a risk to human and animal health. Sampling undertaken by the company has identified elevated levels of bacteria indicating a potential risk. A withdrawal and recall have been actioned by the company.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-06-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
