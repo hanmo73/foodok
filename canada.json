@@ -1,5 +1,27 @@
 [
  {
+  "id": "83032",
+  "date": "2026-12-01",
+  "type": "Food Recall (Class 2)",
+  "title": "Farm Boy brand Vegan Tikka Masala recalled due  to undeclared peanut and sesame",
+  "product": "Vegan Tikka Masala",
+  "reason": "Peanut - Sesame seeds",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-brand-vegan-tikka-masala-recalled-due-undeclared-peanut-and-sesame",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83033",
+  "date": "2026-12-01",
+  "type": "Food Recall (Class 3)",
+  "title": "President's Choice brand Honey Crunchy Cubs Graham Cookies Lunch Box Packs recalled due to rancidity",
+  "product": "Honey Crunchy Cubs Graham Cookies Lunch Box Packs",
+  "reason": "Other",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-honey-crunchy-cubs-graham-cookies-lunch-box-packs-recalled",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83022",
   "date": "2026-11-27",
   "type": "Food Recall (Class 2)",
