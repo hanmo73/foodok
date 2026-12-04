@@ -1,5 +1,27 @@
 [
  {
+  "id": "83035",
+  "date": "2026-12-02",
+  "type": "Food Recall (Class 2)",
+  "title": "Prana Organic brand Chia Love Protein Overnight Chia Oats - Blueberry Muffin recalled due to pieces of sharp woody stems",
+  "product": "Chia Love Protein Overnight Chia Oats - Blueberry Muffin",
+  "reason": "Extraneous Material",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/prana-organic-brand-chia-love-protein-overnight-chia-oats-blueberry-muffin-recalled",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83037",
+  "date": "2026-12-02",
+  "type": "Food Recall (Class 2)",
+  "title": "Green Giant brand Cream Style Corn recalled due to pieces of plastic",
+  "product": "Cream Style Corn",
+  "reason": "Extraneous Material",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/green-giant-brand-cream-style-corn-recalled-due-pieces-plastic",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83032",
   "date": "2026-12-01",
   "type": "Food Recall (Class 2)",
