@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-54-2026-update-1",
+  "date": "2026-12-03",
+  "type": "",
+  "title": "Update 1 - Healthy Fit recalls Vegan Protein Bar Hazelnut Nougat because of undeclared peanuts",
+  "product": "Healthy Fit Vegan Protein Bar Hazelnut Nougat",
+  "reason": "Peanuts\nThis product contains peanuts making it a possible health risk for anyone with an allergy to peanuts.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-1",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-PRIN-56-2026",
   "date": "2026-12-01",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Iceland Takeaway No 26 Chinese Banquet",
   "reason": "Milk\nThis product contains milk making it a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-13-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-07-2020",
-  "date": "2020-02-11",
-  "type": "",
-  "title": "THIS UK recalls three THIS Isn’t Chicken plant-based products because of incorrect date labelling",
-  "product": "THIS Isn’t Chicken Plant-Based Sea-Salt & Black per Pepper Pieces; THIS Isn’t Chicken Plant-Based Tikka Pieces; THIS Isn’t Chicken Plant-Based Goujons with breadcrumbs",
-  "reason": "The affected products have been labelled with incorrect ’Use by” dates of 12 February 2022 and may be unsafe to eat after the intended ‘Use-by’ dates of 12 February 2020.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-07-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
