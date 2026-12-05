@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-56-2026",
+  "date": "2026-12-04",
+  "type": "",
+  "title": "Pladis recalls 2 varieties of McVities Penguin Bites Baked Snack Crackers because of undeclared milk",
+  "product": "Penguin Bites Lightly Salted Flavour Baked Snack Crackers; Penguin Bites Salt & Vinegar Flavour Baked Snack Crackers",
+  "reason": "Milk\nThese products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-56-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-54-2026-update-1",
   "date": "2026-12-03",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Han Dian Taiwanese Authentic Braised Minced Pork ",
   "reason": "Wheat (gluten)\nThis product contains wheat (gluten) making it a possible health risk for anyone with an allergy or intolerance to wheat or gluten.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-12-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-13-2020",
-  "date": "2020-02-11",
-  "type": "",
-  "title": "Iceland recalls Takeaway No 26 Chinese Banquet because of undeclared milk",
-  "product": "Iceland Takeaway No 26 Chinese Banquet",
-  "reason": "Milk\nThis product contains milk making it a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-13-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
