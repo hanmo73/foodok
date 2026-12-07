@@ -1,5 +1,27 @@
 [
  {
+  "id": "83051",
+  "date": "2026-12-05",
+  "type": "Food Recall (Class 1)",
+  "title": "Le Fromage au Village Inc. brand \"Fleurs d'ail\" cheese recalled due to Listeria monocytogenes",
+  "product": "\"Fleurs d'ail - Unripened Firm Cheese - Garlic flower seasonning\"",
+  "reason": "Listeria",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/fromage-au-village-inc-brand-fleurs-ail-cheese-recalled-due-listeria-monocytogenes",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "82764",
+  "date": "2026-12-04",
+  "type": "Food Recall (Class 1)",
+  "title": "Amrit brand Organic Natural Hing recalled due to undeclared wheat",
+  "product": "Organic Natural Hing",
+  "reason": "Wheat - Gluten",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/amrit-brand-organic-natural-hing-recalled-due-undeclared-wheat",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83042",
   "date": "2026-12-03",
   "type": "Food Recall (Class 3)",
