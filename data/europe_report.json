@@ -1,25 +1,25 @@
 {
-  "built_utc": "2026-12-07T13:11:07+00:00",
+  "built_utc": "2026-12-08T14:17:32+00:00",
   "mode": "live",
-  "rows": 5461,
+  "rows": 5480,
   "date_range": [
     "2025-12-08",
-    "2026-12-04"
+    "2026-12-07"
   ],
-  "rows_with_known_labels": 4786,
-  "rows_with_predicted_labels": 675,
+  "rows_with_known_labels": 4787,
+  "rows_with_predicted_labels": 693,
   "unseen_categories": {
     "plant protection products": 1
   },
   "group_counts": {
-    "Not specified": 1412,
-    "Bacteria and mold": 1263,
-    "Pesticide residues": 898,
-    "Mycotoxins": 717,
-    "Chemical contaminants": 337,
-    "Composition and nutrients": 195,
-    "Heavy metals": 169,
-    "Animal disease and parasites": 103,
+    "Not specified": 1416,
+    "Bacteria and mold": 1269,
+    "Pesticide residues": 901,
+    "Mycotoxins": 718,
+    "Chemical contaminants": 338,
+    "Composition and nutrients": 196,
+    "Heavy metals": 170,
+    "Animal disease and parasites": 105,
     "Additives and colours": 92,
     "Not registered or not approved": 88,
     "Allergens": 86,
