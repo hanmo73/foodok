@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-57-2026",
+  "date": "2026-12-08",
+  "type": "",
+  "title": "Cloudwater Brew Co recalls various alcohol-free drinks because of undeclared wheat (gluten)",
+  "product": "Fresh AF IPA; Fresh AF IPA; Fresh AF IPA; Fresh AF IPA; Fresh AF IPA; Fresh AF IPA; Fresh: Mosaic Edition AF Hazy IPA; Kopra (x Bundobust) AF DDH Pale; Tasty AF Cherry & Hibiscus Sour",
+  "reason": "Wheat (gluten)\nThese products contain wheat (gluten) making it a possible health risk for anyone with an allergy or intolerance to wheat or gluten, or with coeliac disease.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-57-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-56-2026",
   "date": "2026-12-04",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Apple Pouches, Stage 1; Lupilu Organic Baby Breakfast Pouches, Stage 2; Lupilu Organic Baby Breakfast Pouches, Stage 2; Lupilu Organic Baby Breakfast Pouches, Stage 2",
   "reason": "The possible presence of mould makes the products unsafe to eat.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-08-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-12-2020",
-  "date": "2020-02-11",
-  "type": "",
-  "title": "Han Dian recalls Taiwanese Authentic Braised Minced Pork because of undeclared wheat",
-  "product": "Han Dian Taiwanese Authentic Braised Minced Pork ",
-  "reason": "Wheat (gluten)\nThis product contains wheat (gluten) making it a possible health risk for anyone with an allergy or intolerance to wheat or gluten.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-12-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
