@@ -1,5 +1,38 @@
 [
  {
+  "id": "FSA-AA-54-2026-update-2",
+  "date": "2026-12-09",
+  "type": "",
+  "title": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
+  "product": "Healthy Fit Vegan Protein Bar Hazelnut Nougat; Healthy Fit Protein Bar Pistachio; Healthy Fit Protein Bar Hazelnut Praline",
+  "reason": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-2",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
+  "id": "FSA-AA-58-2026",
+  "date": "2026-12-09",
+  "type": "",
+  "title": "Healthy Fit recalls Protein Peanut Butter bars because of undeclared almond, cashew, hazelnut and pistachio (nuts)",
+  "product": "Healthy Fit Protein Bar Peanut Butter",
+  "reason": "The product contains almond, cashew, hazelnut and pistachio (nuts) making it a possible health risk for anyone with an allergy to almond, cashew, hazelnut and/or pistachio.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-58-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
+  "id": "FSA-AA-59-2026",
+  "date": "2026-12-09",
+  "type": "",
+  "title": "COOK recalls Beef & Red Wine Bolognese Sauce because of undeclared celery",
+  "product": "Beef & Red Wine Bolognese Sauce",
+  "reason": "Celery\nThis product contains celery making it a possible health risk for anyone with an allergy to celery. ",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-59-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-57-2026",
   "date": "2026-12-08",
   "type": "",
@@ -10963,39 +10996,6 @@
   "product": "No Porkies 8pk Sausages; No Bull Bolognese; No Porkies 6pk Sausage Rolls",
   "reason": "Milk\nThese products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-15-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-09-2020",
-  "date": "2020-02-14",
-  "type": "",
-  "title": "Waitrose & Partners recalls Waitrose Duchy Organic Almonds because they may contain salmonella",
-  "product": "Waitrose Duchy Organic Almonds",
-  "reason": "The product listed above may be contaminated with salmonella. Symptoms caused by salmonella usually include fever, diarrhoea and abdominal cramps.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-09-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-14-2020",
-  "date": "2020-02-12",
-  "type": "",
-  "title": "Tee Yih Jia Food (TYJ) Manufacturing recalls a number of products because of undeclared milk",
-  "product": "Spring Home TYJ Spring Roll Pastry 10”; Spring Home TYJ Spring Roll Pastry 8.5”; Spring Home TYJ Spring Roll Pastry 7.5”; Spring Home TYJ Spring Roll Pastry 6”; Spring Home TYJ Spring Roll Pastry 5”; Spring Home TYJ Samosa Pastry",
-  "reason": "These products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-14-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-08-2020",
-  "date": "2020-02-12",
-  "type": "",
-  "title": "Lidl recalls several Lupilu Baby Food Pouches due to possible presence of mould",
-  "product": "Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Fruit & Veg Pouches, Stage 1; Lupilu Organic Baby Apple Pouches, Stage 1; Lupilu Organic Baby Breakfast Pouches, Stage 2; Lupilu Organic Baby Breakfast Pouches, Stage 2; Lupilu Organic Baby Breakfast Pouches, Stage 2",
-  "reason": "The possible presence of mould makes the products unsafe to eat.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-08-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
