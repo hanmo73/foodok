@@ -1,5 +1,82 @@
 [
  {
+  "id": "83095",
+  "date": "2026-12-11",
+  "type": "Food Recall (Class 3)",
+  "title": "Top Grass Cattle Company brand Lean Ground Beef, Grass Fed (frozen) recalled due to spoilage",
+  "product": "Lean Ground Beef, Grass Fed (frozen)",
+  "reason": "Non harmful (quality or spoilage)",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/top-grass-cattle-company-brand-lean-ground-beef-grass-fed-frozen-recalled-due-spoilage",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83099",
+  "date": "2026-12-11",
+  "type": "Food Recall (Class 2)",
+  "title": "Coalho Cheese - Cut, No Skewers and Dadinho Coalho Cheese recalled due to Staphylococcus aureus",
+  "product": "Coalho Cheese - Cut, No Skewers and Dadinho Coalho Cheese",
+  "reason": "Staphylococcus aureus",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/coalho-cheese-cut-no-skewers-and-dadinho-coalho-cheese-recalled-due-staphylococcus",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83108",
+  "date": "2026-12-11",
+  "type": "Food Recall (Class 1)",
+  "title": "Paras brand Wheat Free Flour recalled due to undeclared wheat",
+  "product": "Wheat Free Flour",
+  "reason": "Gluten - Wheat",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat-0",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83022",
+  "date": "2026-12-10",
+  "type": "Food Recall (Class 2)",
+  "title": "Cold Grind brand Organic Turmeric Powder recalled due to non-permitted colour",
+  "product": "Organic Turmeric Powder",
+  "reason": "Chemical",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83051",
+  "date": "2026-12-10",
+  "type": "Food Recall (Class 1)",
+  "title": "Le Fromage au Village brand, FreshFun Fantastic brand, and Fromagerie Taïga brand cheese products recalled due to Listeria monocytogenes",
+  "product": "Cheese Products",
+  "reason": "Listeria",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/fromage-au-village-brand-freshfun-fantastic-brand-and-fromagerie-taiga-brand-cheese-0",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83096",
+  "date": "2026-12-10",
+  "type": "Food Recall (Class 3)",
+  "title": "“Chicken Bnls Sknls Thigh CP” (fresh) recalled due to spoilage",
+  "product": "“Chicken Bnls Sknls Thigh CP” (fresh)",
+  "reason": "Non harmful (quality or spoilage)",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/chicken-bnls-sknls-thigh-cp-fresh-recalled-due-spoilage",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83097",
+  "date": "2026-12-10",
+  "type": "Food Recall (Class 3)",
+  "title": "Quoriom+ brand Probiotics Honey Herb recalled due to yeast and mold",
+  "product": "Probiotics Honey Herb",
+  "reason": "Non harmful (quality or spoilage)",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/quoriom-brand-probiotics-honey-herb-recalled-due-yeast-and-mold",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83080",
   "date": "2026-12-09",
   "type": "Food Recall (Class 2)",
@@ -7,17 +84,6 @@
   "product": "Walnuts",
   "reason": "Extraneous Material",
   "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-walnuts-recalled-due-shell-fragments",
-  "country": "Canada",
-  "source": "Canada CFIA"
- },
- {
-  "id": "83051",
-  "date": "2026-12-05",
-  "type": "Food Recall (Class 1)",
-  "title": "Le Fromage au Village Inc. brand \"Fleurs d'ail\" cheese recalled due to Listeria monocytogenes",
-  "product": "\"Fleurs d'ail - Unripened Firm Cheese - Garlic flower seasonning\"",
-  "reason": "Listeria",
-  "url": "https://recalls-rappels.canada.ca/en/alert-recall/fromage-au-village-inc-brand-fleurs-ail-cheese-recalled-due-listeria-monocytogenes",
   "country": "Canada",
   "source": "Canada CFIA"
  },
@@ -84,17 +150,6 @@
   "product": "Honey Crunchy Cubs Graham Cookies Lunch Box Packs",
   "reason": "Other",
   "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-honey-crunchy-cubs-graham-cookies-lunch-box-packs-recalled",
-  "country": "Canada",
-  "source": "Canada CFIA"
- },
- {
-  "id": "83022",
-  "date": "2026-11-27",
-  "type": "Food Recall (Class 2)",
-  "title": "Cold Grind brand Organic Turmeric Powder recalled due to non-permitted colour",
-  "product": "Organic Turmeric Powder",
-  "reason": "Chemical",
-  "url": "https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour",
   "country": "Canada",
   "source": "Canada CFIA"
  },
