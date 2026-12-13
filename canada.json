@@ -1,5 +1,16 @@
 [
  {
+  "id": "83110",
+  "date": "2026-12-12",
+  "type": "Food Recall (Class 1)",
+  "title": "La Leyenda brand Sheep Cheese with Espelette Pepper recalled due to Listeria monocytogenes",
+  "product": "Sheep Cheese with Espelette Pepper",
+  "reason": "Listeria",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/leyenda-brand-sheep-cheese-espelette-pepper-recalled-due-listeria-monocytogenes",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83095",
   "date": "2026-12-11",
   "type": "Food Recall (Class 3)",
