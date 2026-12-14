@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-PRIN-57-2026",
+  "date": "2026-12-14",
+  "type": "",
+  "title": "Asda recalls Asda Curly Parsley because it may contain small pieces of metal",
+  "product": "Curly Parsley",
+  "reason": "This product may contain small pieces of metal which makes it unsafe to eat.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-prin-57-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-54-2026-update-2",
   "date": "2026-12-09",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Spring Home TYJ Spring Roll Pastry 10”; Spring Home TYJ Spring Roll Pastry 8.5”; Spring Home TYJ Spring Roll Pastry 7.5”; Spring Home TYJ Spring Roll Pastry 6”; Spring Home TYJ Spring Roll Pastry 5”; Spring Home TYJ Samosa Pastry; Booths Thai Takeaway for 2 (only spring rolls affected); Booths Vegetable Spring Rolls; Booths Duck Spring Rolls; SPAR 4 Vegetable Spring Rolls",
   "reason": "These products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-14-2020-update-1",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-15-2020",
-  "date": "2020-02-14",
-  "type": "",
-  "title": "Iceland recalls several of its vegan products because they contain milk",
-  "product": "No Porkies 8pk Sausages; No Bull Bolognese; No Porkies 6pk Sausage Rolls",
-  "reason": "Milk\nThese products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-15-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }

@@ -1,12 +1,12 @@
 {
-  "built_utc": "2026-12-13T17:31:16+00:00",
+  "built_utc": "2026-12-14T19:02:08+00:00",
   "mode": "live",
-  "rows": 5446,
+  "rows": 5445,
   "date_range": [
-    "2025-12-13",
+    "2025-12-15",
     "2026-12-11"
   ],
-  "rows_with_known_labels": 4673,
+  "rows_with_known_labels": 4672,
   "rows_with_predicted_labels": 773,
   "unseen_categories": {
     "plant protection products": 1
@@ -14,7 +14,7 @@
   "group_counts": {
     "Not specified": 1421,
     "Bacteria and mold": 1269,
-    "Pesticide residues": 890,
+    "Pesticide residues": 889,
     "Mycotoxins": 709,
     "Chemical contaminants": 333,
     "Composition and nutrients": 196,
