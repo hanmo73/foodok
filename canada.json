@@ -1,5 +1,16 @@
 [
  {
+  "id": "83113",
+  "date": "2026-12-14",
+  "type": "Food Recall (Class 1)",
+  "title": "President's Choice brand Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets recalled due to undeclared wheat",
+  "product": "Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets",
+  "reason": "Gluten - Wheat",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83110",
   "date": "2026-12-12",
   "type": "Food Recall (Class 1)",
