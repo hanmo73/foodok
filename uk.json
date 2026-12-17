@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-60-2026",
+  "date": "2026-12-16",
+  "type": "",
+  "title": "Theakston recalls Old Peculier 5.6% beer because of undeclared wheat",
+  "product": "Old Peculier 5.6% beer",
+  "reason": "Allergen: Wheat\nThis product contains wheat making it a possible health risk for anyone with an allergy or intolerance to wheat.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-60-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-PRIN-57-2026",
   "date": "2026-12-14",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Nestlé Ski Yoghurt Variety Pack With Fruit Pieces",
   "reason": "The possible presence of black rubber makes this product unsuitable for consumption.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-10-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-14-2020-update-1",
-  "date": "2020-02-14",
-  "type": "",
-  "title": "Tee Yih Jia Food (TYJ) Manufacturing recalls a number of products because of undeclared milk",
-  "product": "Spring Home TYJ Spring Roll Pastry 10”; Spring Home TYJ Spring Roll Pastry 8.5”; Spring Home TYJ Spring Roll Pastry 7.5”; Spring Home TYJ Spring Roll Pastry 6”; Spring Home TYJ Spring Roll Pastry 5”; Spring Home TYJ Samosa Pastry; Booths Thai Takeaway for 2 (only spring rolls affected); Booths Vegetable Spring Rolls; Booths Duck Spring Rolls; SPAR 4 Vegetable Spring Rolls",
-  "reason": "These products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-14-2020-update-1",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
