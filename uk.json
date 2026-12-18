@@ -1,5 +1,27 @@
 [
  {
+  "id": "FSA-AA-61-2026",
+  "date": "2026-12-17",
+  "type": "",
+  "title": "TK Maxx recalls Madam Hong Soft Dried Papaya because of undeclared sulphites",
+  "product": "Madam Hong Soft Dried Papaya",
+  "reason": "Sulphites\nThis product contains sulphites making it a possible health risk for anyone with a sensitivity to sulphur dioxide or sulphites.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-61-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
+  "id": "FSA-AA-62-2026",
+  "date": "2026-12-17",
+  "type": "",
+  "title": "Krispy Kreme recalls Cookies and Kreme Doughnuts because of undeclared milk",
+  "product": "Krispy Kreme Cookies and Kreme Doughnuts",
+  "reason": "Milk\nThis product contains milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-62-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-60-2026",
   "date": "2026-12-16",
   "type": "",
@@ -10974,28 +10996,6 @@
   "product": "No Porkies 6 Meat-Free Sausage Rolls",
   "reason": "Milk\nThis product contains milk making it a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-16-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-17-2020",
-  "date": "2020-02-15",
-  "type": "",
-  "title": "Cakes by Rebecca Limited recalls various products due to allergens not mentioned on the label",
-  "product": "Sliced Cake Range; Old School Range; Scotch Eggs; Traybakes; Fresh products; Cake in a jar; Chocolate brownie; Cheesecakes; New Cake in Egg Shell",
-  "reason": "Cereals containing gluten, nuts, peanuts, egg, milk, sulphur dioxides and soya.\n\nThese products contain cereals containing gluten, nuts, peanuts, egg, milk, sulphur dioxides and soya, making them a possible health risk for anyone with an allergy or intolerance to cereals containing gluten, nuts, peanuts, egg, milk, sulphur dioxides and soya.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-17-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-10-2020",
-  "date": "2020-02-15",
-  "type": "",
-  "title": "Nestlé UK Limited recalls Nestlé Ski Yogurt Variety Pack With Fruit Pieces because it may contain small pieces of black rubber",
-  "product": "Nestlé Ski Yoghurt Variety Pack With Fruit Pieces",
-  "reason": "The possible presence of black rubber makes this product unsuitable for consumption.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-10-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
