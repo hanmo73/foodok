@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-56-2026-update-1",
+  "date": "2026-12-18",
+  "type": "",
+  "title": "Update 1 - Pladis recalls various snack products because of undeclared milk",
+  "product": "Jacob’s Cracker Crisps Sea Salt & Balsamic Vinegar; Jacob's Bites Smoked Paprika; Jacob's Bites Salt & Vinegar; Jacob's Bites Frank's Red Hot; Penguin Bites Lightly Salted Flavour Baked Snack Crackers; Penguin Bites Salt & Vinegar Flavour Baked Snack Crackers",
+  "reason": " \nAllergens: Milk \nThese products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.      ",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-56-2026-update-1",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-61-2026",
   "date": "2026-12-17",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Nestlé Ski Yogurt Variety Pack with Fruit Pieces",
   "reason": "The possible presence of black rubber makes this product unsafe to eat.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-10-2020-update-1",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-AA-16-2020",
-  "date": "2020-02-15",
-  "type": "",
-  "title": "No Meat Limited recalls No Porkies 6 Meat-Free Sausage Rolls because they contain milk",
-  "product": "No Porkies 6 Meat-Free Sausage Rolls",
-  "reason": "Milk\nThis product contains milk making it a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-16-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
