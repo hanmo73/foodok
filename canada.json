@@ -1,5 +1,38 @@
 [
  {
+  "id": "83125",
+  "date": "2026-12-18",
+  "type": "Food Recall (Class 2)",
+  "title": "Dal & Chal brand Butter Chicken Curry recalled due to undeclared peanut and mustard",
+  "product": "Butter Chicken Curry",
+  "reason": "Peanut - Mustard",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/dal-chal-brand-butter-chicken-curry-recalled-due-undeclared-peanut-and-mustard",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83133",
+  "date": "2026-12-18",
+  "type": "Food Recall (Class 1)",
+  "title": "XQ brand Spicy Chili Sauce recalled due to undeclared sesame",
+  "product": "Spicy Chili Sauce",
+  "reason": "Sesame seeds",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/xq-brand-spicy-chili-sauce-recalled-due-undeclared-sesame",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83113",
+  "date": "2026-12-17",
+  "type": "Food Recall (Class 1)",
+  "title": "President's Choice brand Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets recalled due to undeclared wheat",
+  "product": "Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets",
+  "reason": "Gluten - Wheat",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83120",
   "date": "2026-12-16",
   "type": "Food Recall (Class 2)",
@@ -7,17 +40,6 @@
   "product": "Caprese Chicken Penne with Pesto Cream & Spinach",
   "reason": "Egg",
   "url": "https://recalls-rappels.canada.ca/en/alert-recall/factor-brand-caprese-chicken-penne-pesto-cream-spinach-recalled-due-undeclared-egg",
-  "country": "Canada",
-  "source": "Canada CFIA"
- },
- {
-  "id": "83113",
-  "date": "2026-12-14",
-  "type": "Food Recall (Class 1)",
-  "title": "President's Choice brand Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets recalled due to undeclared wheat",
-  "product": "Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets",
-  "reason": "Gluten - Wheat",
-  "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and",
   "country": "Canada",
   "source": "Canada CFIA"
  },
