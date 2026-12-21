@@ -11,6 +11,17 @@
   "source": "Canada CFIA"
  },
  {
+  "id": "83132",
+  "date": "2026-12-18",
+  "type": "Food Recall (Class 1)",
+  "title": "Hanes Hummus brand Hot Date Hummus  recalled due to undeclared peanut",
+  "product": "Hot Date Hummus",
+  "reason": "Peanut",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/hanes-hummus-brand-hot-date-hummus-recalled-due-undeclared-peanut",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83133",
   "date": "2026-12-18",
   "type": "Food Recall (Class 1)",
@@ -18,6 +29,17 @@
   "product": "Spicy Chili Sauce",
   "reason": "Sesame seeds",
   "url": "https://recalls-rappels.canada.ca/en/alert-recall/xq-brand-spicy-chili-sauce-recalled-due-undeclared-sesame",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83137",
+  "date": "2026-12-18",
+  "type": "Food Recall (Class 1)",
+  "title": "État Végétal brand Our Arancinis – Dried Tomatoes and Basil recalled due to undeclared milk",
+  "product": "Our Arancinis – Dried Tomatoes and Basil",
+  "reason": "Milk",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/etat-vegetal-brand-our-arancinis-dried-tomatoes-and-basil-recalled-due-undeclared-milk",
   "country": "Canada",
   "source": "Canada CFIA"
  },
