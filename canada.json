@@ -1,5 +1,16 @@
 [
  {
+  "id": "83160",
+  "date": "2026-12-22",
+  "type": "Food Recall (Class 1)",
+  "title": "Mokryeon brand Fishcake Hotpot recalled due to undeclared egg",
+  "product": "Fishcake Hotpot",
+  "reason": "Egg",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/mokryeon-brand-fishcake-hotpot-recalled-due-undeclared-egg",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83125",
   "date": "2026-12-18",
   "type": "Food Recall (Class 2)",

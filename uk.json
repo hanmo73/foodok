@@ -1,5 +1,27 @@
 [
  {
+  "id": "FSA-AA-63-2026",
+  "date": "2026-12-22",
+  "type": "",
+  "title": "Nestlé recalls Walnut Whip 6 Pack because of undeclared egg",
+  "product": "Walnut Whip",
+  "reason": "This product contains egg making it a possible health risk for anyone with an allergy or intolerance to egg.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-63-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
+  "id": "FSA-FAFA-04-2026",
+  "date": "2026-12-22",
+  "type": "",
+  "title": "Food Alert \"For Action\": To Food Businesses and Consumers who have purchased and sold Bad Manners Vodka",
+  "product": "Bad Manners Vodka",
+  "reason": "Bad Manners Vodka may contain Isopropyl alcohol, an industrial solvent that is not intended for human consumption and is not safe to drink.\nDrinking the product could lead to Isopropyl alcohol poisoning, which may cause nausea, vomiting, headache and dizziness and, in extreme cases, can be fatal.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-fafa-04-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-56-2026-update-1",
   "date": "2026-12-18",
   "type": "",
@@ -10974,28 +10996,6 @@
   "product": "Iceland Vegetable Lasagne",
   "reason": "This product may contain pieces of plastic/rubber which makes the product unsafe to eat.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-11-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-12-2020",
-  "date": "2020-02-17",
-  "type": "",
-  "title": "Co-op recalls Gro Sticky Toffee Puddings because the glass ramekins may break when heated in the microwave",
-  "product": "Gro Sticky Toffee Pudding",
-  "reason": "The glass ramekin containing the product may break when heated in the microwave, which could present a safety risk.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-12-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-10-2020-update-1",
-  "date": "2020-02-16",
-  "type": "",
-  "title": "Updated: Nestlé UK Limited recalls Nestlé Ski Yogurt Variety Pack with Fruit Pieces because it may contain small pieces of black rubber",
-  "product": "Nestlé Ski Yogurt Variety Pack with Fruit Pieces",
-  "reason": "The possible presence of black rubber makes this product unsafe to eat.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-10-2020-update-1",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
