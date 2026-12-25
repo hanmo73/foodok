@@ -1,4 +1,4 @@
-name: Country sample
+name: Country trial
 on:
   push:
     branches: [ country-probe ]
@@ -9,15 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/update_taiwan.py
+      - run: python3 scripts/update_australia.py
+      - run: python3 scripts/update_france.py
       - run: |
-          python3 - <<'P'
-          import urllib.request,json,urllib.parse
-          H={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)','Accept':'*/*'}
-          g=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=90).read()
-          open('data/s_tw.csv','wb').write(g('https://data.fda.gov.tw/opendata/exportDataList.do?method=ExportData&InfoId=52&logType=2'))
-          q=urllib.parse.urlencode({'where':"categorie_produit='alimentation' and date_publication>='2025-12-01'",'select':'date_publication,sous_categorie_produit,marque_produit,libelle,motif_rappel,risques_encourus,lien_vers_la_fiche_rappel,id,numero_version'})
-          open('data/s_fr.json','wb').write(g('https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/exports/json?'+q))
-          open('data/s_au.html','wb').write(g('https://www.foodstandards.gov.au/food-recalls/recall-alert'))
-          P
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
-          git add data; git commit -m "samples [skip ci]"; git push
+          git add *.json; git commit -m "trial output [skip ci]"; git push
