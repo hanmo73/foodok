@@ -9,6 +9,10 @@ req = urllib.request.Request(URL, headers={
     'Accept': 'application/rss+xml, application/xml, text/xml, */*'})
 with urllib.request.urlopen(req, timeout=40) as r:
     t = r.read().decode('utf-8', 'ignore')
+if '<item>' not in t:
+    # SFA answers some automated visits with an empty page. Keep the current data and say so in the log.
+    print('::warning::Singapore SFA returned no feed today; singapore.json was not changed')
+    raise SystemExit(0)
 
 def clean(x):
     x = re.sub(r'<!\[CDATA\[|\]\]>', '', x)
