@@ -29,16 +29,11 @@ RISK = [('falsific|fraud|fals[oa]|ap[oó]crif', 'Fraudulent or counterfeit produ
  ('sin registro|sem registro|registros? sanitarios? vencid|irregular|no autorizad|n[aã]o autorizad|clandestin|incumplim|uso indebido|publicidad', 'Not registered or not authorised'), ('retiro|recolh|recall', 'Recall'), ('proh[ií]b|pro[ií]be|proibi|suspen|apreens', 'Sale prohibited'), ('advierte|alerta|informaci', 'Alert')]
 
 
-def tidy(t):
-    # INVIMA prints some titles in capitals
-    return t[0].upper() + t[1:].lower() if t and sum(c.isupper() for c in t) > .7 * max(1, sum(c.isalpha() for c in t)) else t
-
-
 def rec(src, country, d, title, url, extra=''):
     low = (title + ' ').lower()
     f = next((e for rx, e in FOOD if re.search(r'\b(?:%s)' % rx, low)), 'Food product')
     r = next((e for rx, e in RISK if re.search(rx, low)), '') or next((e for rx, e in RISK if re.search(rx, extra.lower())), 'Alert')
-    return {'d': d, 's': '%s: %s' % (f, r), 't': r, 'k': f, 'es': tidy(title.strip(' .-•')), 'a': src, 'c': country, 'u': url}
+    return {'d': d, 's': '%s: %s' % (f, r), 't': r, 'k': f, 'es': title.strip(' .-•'), 'a': src, 'c': country, 'u': url}
 
 
 def colombia():
@@ -73,6 +68,24 @@ def argentina():
     return out
 
 
+def senasa():
+    # Food control in Argentina moved from ANMAT to SENASA on 3 August 2026 (Decree 697/2026). SENASA has no alert list,
+    # so its news is read and only warnings about a product on sale are kept.
+    out = []
+    for n in range(0, 40):
+        t = get('https://www.argentina.gob.ar/senasa/noticias' + ('?page=%d' % n if n else ''))
+        days = re.findall(r'datetime=.(20\d\d-\d\d-\d\d)', t)
+        for u, b in re.findall(r'<a[^>]*href="(/noticias/[^"]+)"[^>]*>(.*?)</a>', t, re.S):
+            m, h = re.search(r'datetime=.(20\d\d-\d\d-\d\d)', b), re.search(r'<h\d[^>]*>(.*?)</h\d>', b, re.S)
+            if not m or not h or m[1] < '2026-08-03': continue
+            ti, low = tx(h[1]), tx(b).lower()
+            if '--debug' in sys.argv and re.search(r'consum|proh[ií]b|retir|alerta|advierte|sin registro|falsific|ilegal|clandest', low): print('SEN', m[1], ti, '||', low[-200:])
+            if re.search(r'no consumir|retiro (?:del|de) mercado|retiro preventivo|alerta alimentaria|proh[ií]b\w+ (?:la |el |su )?(?:elaboraci|comercializaci|venta|consumo)', low) and not re.search(r'estafa|plaga|veterinari|agroqu', low):
+                out.append(rec('Argentina SENASA', 'Argentina', m[1], ti, 'https://www.argentina.gob.ar' + u, low))
+        if not days or max(days) < '2026-08-03': break
+    return out
+
+
 def brazil():
     out = []
     q = 'https://www.gov.br/anvisa/pt-br/@@search?' + urllib.parse.urlencode({'SearchableText': 'recolhimento alimento', 'sort_on': 'Date', 'sort_order': 'reverse'})
@@ -94,7 +107,7 @@ def brazil():
 
 old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else []
 res = {x['u']: x for x in old}
-for name, fn in (('colombia', colombia), ('argentina', argentina), ('brazil', brazil)):
+for name, fn in (('colombia', colombia), ('argentina', argentina), ('senasa', senasa), ('brazil', brazil)):
     try: got = [x for x in fn() if x['d'] >= SINCE]
     except OSError as e: print('::warning::%s did not answer (%s); older notices kept' % (name, e)); continue
     print(name, 'notices', len(got), max((x['d'] for x in got), default=''))

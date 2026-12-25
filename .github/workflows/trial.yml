@@ -2,23 +2,14 @@ name: Country trial
 on:
   push:
     branches: [ south ]
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_southamerica.py --debug
       - run: |
-          cat > p.py <<'P'
-          import re,html,urllib.request,time
-          def g(u):
-              time.sleep(1)
-              try:
-                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'}),timeout=60);return r.read().decode('utf-8','ignore')
-              except Exception as e: print('ERR',u,e); return ''
-          b='https://www.argentina.gob.ar'
-          for p in ('/senasa','/senasa/alertas','/senasa/alertas/alimentos','/senasa/noticias','/senasa/noticias?page=1','/senasa/alertas-alimentarias','/senasa/alimentos','/senasa/alimentos/alertas'):
-              t=g(b+p); print('##',p,len(t))
-              for u,x in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',t,re.S):
-                  x=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',x))).strip()
-                  if '/noticias/' in u or re.search('alert|retir|prohib|aliment|recall',(u+x).lower()): print('  ',u[:120],'|',x[:140],)
-          P
-          python3 p.py
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add southamerica.json; git commit -m "trial output [skip ci]"; git push
