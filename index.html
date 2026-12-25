@@ -195,6 +195,7 @@ footer p{margin:0 0 10px}
       <li><button role="tab" data-tab="gacc" aria-selected="false">China GACC</button></li>
       <li><button role="tab" data-tab="rasff" aria-selected="false">Europe RASFF</button></li>
       <li><button role="tab" data-tab="kr" aria-selected="false">Korea MFDS</button></li>
+      <li><button role="tab" data-tab="jp" aria-selected="false">Japan MHLW</button></li>
       <li><button role="tab" data-tab="sg" aria-selected="false">Singapore SFA</button></li>
       <li><button role="tab" data-tab="uk" aria-selected="false">UK FSA</button></li>
       <li><button role="tab" data-tab="fda" aria-selected="false">US FDA</button></li>
@@ -265,12 +266,12 @@ footer p{margin:0 0 10px}
       <ul>
         <li class="live"><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener"><span>United States (Food and Drug Administration)</span><span class="code">US FDA · LIVE</span></a></li>
         <li class="live"><a href="http://english.customs.gov.cn/" target="_blank" rel="noopener"><span>China (Customs General Administration)</span><span class="code">GACC · LISTS</span></a></li>
-        <li><a href="https://www.mhlw.go.jp/english/" target="_blank" rel="noopener"><span>Japan (Health, Labour &amp; Welfare)</span><span class="code">MHLW</span></a></li>
+        <li class="live"><a href="https://www.mhlw.go.jp/english/" target="_blank" rel="noopener"><span>Japan (Health, Labour &amp; Welfare)</span><span class="code">MHLW · LISTS</span></a></li>
         <li><a href="https://www.efsa.europa.eu/en" target="_blank" rel="noopener"><span>Europe (Food Safety Authority)</span><span class="code">EFSA</span></a></li>
         <li class="live"><a href="https://www.mfds.go.kr/eng/index.do" target="_blank" rel="noopener"><span>Korea (Food and Drug Safety)</span><span class="code">MFDS · LISTS</span></a></li>
         <li><a href="https://www.agriculture.gov.au/" target="_blank" rel="noopener"><span>Australia (Agriculture, Fisheries &amp; Forestry)</span><span class="code">DAFF</span></a></li>
-        <li><a href="https://inspection.canada.ca/en" target="_blank" rel="noopener"><span>Canada (Food Inspection Agency)</span><span class="code">CFIA</span></a></li>
-        <li><a href="https://www.sfa.gov.sg/" target="_blank" rel="noopener"><span>Singapore (Food Agency)</span><span class="code">SFA</span></a></li>
+        <li class="live"><a href="https://inspection.canada.ca/en" target="_blank" rel="noopener"><span>Canada (Food Inspection Agency)</span><span class="code">CFIA · LIVE</span></a></li>
+        <li class="live"><a href="https://www.sfa.gov.sg/" target="_blank" rel="noopener"><span>Singapore (Food Agency)</span><span class="code">SFA · ALERTS</span></a></li>
         <li><a href="https://en.fda.moph.go.th/" target="_blank" rel="noopener"><span>Thailand (Food and Drug Administration)</span><span class="code">FDA Thai</span></a></li>
         <li><a href="https://www.moh.gov.my/" target="_blank" rel="noopener"><span>Malaysia (Ministry of Health)</span><span class="code">MOH</span></a></li>
         <li class="live"><a href="https://www.cfs.gov.hk/english/index.html" target="_blank" rel="noopener"><span>Hong Kong (Centre for Food Safety)</span><span class="code">HK CFS · LIVE</span></a></li>
@@ -306,7 +307,7 @@ footer p{margin:0 0 10px}
     <div class="cols">
       <div>
         <h4>About the data</h4>
-        <p>Live alerts come directly from official government sources: the U.S. FDA (openFDA), UK Food Standards Agency, Canada CFIA, EU RASFF and the Hong Kong Centre for Food Safety. A 12-month archive of RASFF notifications is searchable in the Europe RASFF tab. The Korea MFDS tab lists refused imports published by Korea’s Ministry of Food and Drug Safety. China GACC data comes from the monthly lists of foods refused entry published by China Customs, translated by Food OK. Other agencies are linked to their official portals while direct feeds are being connected. Dates shown are the agency’s report dates.</p>
+        <p>Live alerts come directly from official government sources: the U.S. FDA (openFDA), UK Food Standards Agency, Canada CFIA, EU RASFF and the Hong Kong Centre for Food Safety. A 12-month archive of RASFF notifications is searchable in the Europe RASFF tab. The Korea MFDS tab lists refused imports published by Korea’s Ministry of Food and Drug Safety. The Japan MHLW tab lists import violations published by Japan’s Ministry of Health, Labour and Welfare, translated by Food OK. China GACC data comes from the monthly lists of foods refused entry published by China Customs, translated by Food OK. Other agencies are linked to their official portals while direct feeds are being connected. Dates shown are the agency’s report dates.</p>
       </div>
       <div>
         <h4>Notice</h4>
@@ -408,7 +409,7 @@ footer p{margin:0 0 10px}
   /* wire */
   var TITLES = {
     world:"Live Global Food Safety Wire", fda:"U.S. FDA Enforcement Reports", chem:"Pesticides & Heavy Metals",
-    gacc:"China GACC", rasff:"Europe RASFF · 12-month archive", kr:"Korea MFDS · import refusals", uk:"UK FSA · food alerts and recalls", asean:"ASEAN & Asia", sa:"South America"
+    gacc:"China GACC", rasff:"Europe RASFF · 12-month archive", kr:"Korea MFDS · import refusals", jp:"Japan MHLW · import violations", sg:"Singapore SFA · food alerts and recalls", ca:"Canada CFIA · food recalls", uk:"UK FSA · food alerts and recalls", asean:"ASEAN & Asia", sa:"South America"
   };
   function cardHTML(r){
     var cls = r.classification||"";
@@ -523,6 +524,20 @@ footer p{margin:0 0 10px}
           '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
           '<div class="foot" style="margin-top:6px">'+esc(x.ko)+(x.mf?' · '+esc(x.mf):'')+'</div>'+
           (x.kr?'<div class="foot" style="margin-top:4px">'+esc(x.kr.length>150?x.kr.slice(0,149)+"…":x.kr)+'</div>':'')+
+        '</article>';
+      } };
+  DS.jp = { file:"/japan.json", badge:"OFFICIAL LISTS · JAPAN MHLW", name:"Japan MHLW",
+      line:"Japan Ministry of Health, Labour and Welfare (MHLW) list of imported food violations, ",
+      extra:" Product names and reasons are translated by Food OK, and the Japanese original is shown under each record. Dates are the publication dates.",
+      range:function(a){ return fmtISO(a[a.length-1].d)+" to "+fmtISO(a[0].d); },
+      card:function(x){
+        return '<article class="card">'+
+          '<div class="meta">Japan MHLW · <b>Import violation</b> · '+esc(fmtISO(x.d))+'</div>'+
+          '<h3>'+esc(x.s)+'</h3>'+
+          '<p>Origin: '+esc(x.o)+' · Quarantine station: '+esc(x.n)+'</p>'+
+          '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
+          '<div class="foot" style="margin-top:6px">'+esc(clip(x.ko,110))+(x.mf?' · '+esc(clip(x.mf,90)):'')+'</div>'+
+          (x.kr?'<div class="foot" style="margin-top:4px">'+esc(clip(x.kr,150))+'</div>':'')+
         '</article>';
       } };
   DS.sg = { file:"/singapore.json", badge:"OFFICIAL ALERTS · SINGAPORE SFA", name:"Singapore SFA",
@@ -640,7 +655,7 @@ footer p{margin:0 0 10px}
     var el = $("cnhint"); if(!el) return;
     el.hidden = true;
     if(!state.q || state.tab!=="world") return;
-    var q = state.q, tabs = ["gacc","rasff","kr"];
+    var q = state.q, tabs = ["gacc","rasff","kr","jp","sg","uk","ca"];
     Promise.all(tabs.map(function(t){
       return dsLoad(t).then(function(all){ return all.filter(function(x){ return dsWords(x,q); }).length; }).catch(function(){ return 0; });
     })).then(function(c){
@@ -726,8 +741,7 @@ footer p{margin:0 0 10px}
     { id:"hk-fi", name:"Hong Kong · Centre for Food Safety · Food incidents", how:"Official food incident posts" }
   ];
   var PLAN_ROWS = [
-    { name:"Japan · Ministry of Health, Labour and Welfare (MHLW)", how:"Import violation notices" },
-    { name:"ASEAN · Singapore SFA, Thailand FDA, Malaysia MOH", how:"Official agency portals" },
+    { name:"ASEAN · Thailand FDA, Malaysia MOH", how:"Official agency portals" },
     { name:"Australia · DAFF and FSANZ", how:"Recall notices" },
     { name:"South America", how:"Regional agencies" }
   ];
@@ -735,10 +749,12 @@ footer p{margin:0 0 10px}
     return '<div class="covrow"><div class="n">'+esc(name)+'</div><div class="m">'+esc(how)+'</div><div><span class="tag '+tagCls+'">'+esc(tagTxt)+'</span></div></div>';
   }
   function cnRow(){ return covRow("China · Customs General Administration (GACC)", "Monthly lists of foods refused entry, translated by Food OK", "live", "MONTHLY LISTS"); }
-  function krRow(){ return covRow("South Korea · Ministry of Food and Drug Safety (MFDS)", "List of refused imports, translated by Food OK", "live", "SNAPSHOT"); }
+  function krRow(){ return covRow("South Korea · Ministry of Food and Drug Safety (MFDS)", "List of refused imports, translated by Food OK", "live", "DAILY"); }
+  function jpRow(){ return covRow("Japan · Ministry of Health, Labour and Welfare (MHLW)", "List of imported food violations, translated by Food OK", "live", "DAILY"); }
+  function sgRow(){ return covRow("Singapore · Food Agency (SFA)", "Food alerts and recalls", "live", "ALERTS"); }
   function loadCoverage(){
     $("covplan").innerHTML = PLAN_ROWS.map(function(r){ return covRow(r.name, r.how, "plan", "PLANNED"); }).join("");
-    $("covlive").innerHTML = LIVE_ROWS.map(function(r){ return covRow(r.name, r.how, "plan", "CHECKING"); }).join("")+cnRow()+krRow();
+    $("covlive").innerHTML = LIVE_ROWS.map(function(r){ return covRow(r.name, r.how, "plan", "CHECKING"); }).join("")+cnRow()+krRow()+jpRow()+sgRow();
     if(!API_BASE) return;
     fetch(API_BASE.replace(/\/$/,"")+"/api/status").then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
@@ -748,7 +764,7 @@ footer p{margin:0 0 10px}
         var x = src[r.id];
         if(x && x.ok){ n++; return covRow(r.name, r.how+" · "+x.count+" alerts stored", "live", "LIVE"); }
         return covRow(r.name, r.how, "down", "TEMPORARILY UNAVAILABLE");
-      }).join("")+cnRow()+krRow();
+      }).join("")+cnRow()+krRow()+jpRow()+sgRow();
       $("covbadge").textContent = n+" OF "+LIVE_ROWS.length+" LIVE";
       $("covasof").textContent = "Checked "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+". Alerts are pulled directly from each agency’s official data.";
     }).catch(function(){
