@@ -34,13 +34,14 @@ def rec(agency, country, d, title, url, risk, food='', local='', origin='', key=
 
 RISK = [('listeri', 'Listeria monocytogenes'), ('salmonel', 'Salmonella'), ('staphyl', 'Staphylococcus aureus'), ('cereul|bacillus', 'Cereulide or Bacillus cereus'), ('botul', 'Clostridium botulinum'), ('e\\. ?coli', 'E. coli'), ('mold|mould|aflatox|mycotox|ochratox', 'Mould or mycotoxin'), ('bromate', 'Bromate'),
  ('ethylene oxide|etilen oksida', 'Ethylene oxide'), ('insecticid|pesticid|insektisida|pestisida', 'Pesticide'), ('heavy metal|\\blead\\b|cadmium|arsenic|mercury', 'Heavy metal'), ('allergen|undeclared|gluten|peanut', 'Undeclared allergen'), ('foreign|glass|metal|plastic|machine oil|insect', 'Foreign matter or contamination'),
- ('unlicen|unauthor|illegal|unsupervis|counterfeit|tanpa izin', 'Not authorised'), ('penolakan', 'Refused abroad'), ('contaminat|bacteria|hygien|cemaran', 'Contamination'), ('recall|penarikan|withdraw', 'Recall')]
+ ('unlicen|unauthor|unregister|sibutramin|undisclosed|illegal|unsupervis|counterfeit|tanpa izin', 'Not authorised'), ('penolakan', 'Refused abroad'), ('contaminat|bacteria|hygien|cemaran', 'Contamination'), ('recall|penarikan|withdraw', 'Recall')]
 risk = lambda s, other='Food alert': next((e for rx, e in RISK if re.search(rx, s.lower())), other)
 
 # ---------------------------------------------------------------- Thailand
 TH_SUB = [('sibut|ไซบู', 'Sibutramine'), ('sildenafil|ซิลเดน', 'Sildenafil'), ('tadalafil|ทาดา', 'Tadalafil'), ('vardenafil|วาร์เดน', 'Vardenafil'), ('fluoxetin|ฟลูออก', 'Fluoxetine'), ('bisacodyl|บิซาโค', 'Bisacodyl'), ('furosemid|ฟูโรซี|ฟูโรเซ', 'Furosemide'), ('finaster|ฟินาส', 'Finasteride'), ('minoxidil|ไมน็อก', 'Minoxidil'), ('melaton|เมลาโท', 'Melatonin'),
  ('orlistat|ออลิสแตท|ออร์ลิ', 'Orlistat'), ('phenolphthal|ฟีนอล์ฟ|ฟีนอฟ', 'Phenolphthalein'), ('lorcaserin|ลอร์คา', 'Lorcaserin'), ('dexameth|เดกซาเมท|เด็กซาเมท', 'Dexamethasone'), ('predniso|เพรดนิ', 'Prednisolone'), ('hydrochlorothia|ไฮโดรคลอโรไท', 'Hydrochlorothiazide'), ('glibencl|ไกลเบน', 'Glibenclamide'), ('metformin|เมทฟอร์', 'Metformin'), ('paracetam|พาราเซ', 'Paracetamol'), ('diclofenac|ไดโคลฟี', 'Diclofenac'), ('cyprohept|ไซโปรเฮป', 'Cyproheptadine'), ('chlorphen|คลอร์เฟ', 'Chlorpheniramine'),
- ('senno|เซนโน', 'Sennosides'), ('cannabi|thc|กัญชา', 'Cannabinoids'), ('ไนอะซี|niacin', 'Niacin (vitamin B3)'), ('เบนโซ|benzoic', 'Benzoic acid'), ('ซอร์บิก|sorbic', 'Sorbic acid'), ('ไนไตร|nitrit', 'Nitrite'), ('ซัลเฟอร์ไดออก|sulfur', 'Sulphur dioxide'), ('โคลิฟอร์ม|coliform', 'Coliform bacteria'), ('e\\. ?coli|อีโคไล', 'E. coli'), ('salmonel|ซาลโม', 'Salmonella'), ('staph|สแตฟ', 'Staphylococcus aureus'), ('แคดเมียม|cadmium', 'Cadmium'), ('ตะกั่ว', 'Lead'), ('ปรอท|mercury', 'Mercury'), ('อะฟลา|aflatox', 'Aflatoxin'), ('ฟอร์มาล|formal', 'Formaldehyde'), ('ยีสต์|เชื้อรา', 'Yeast or mould')]
+ ('senno|เซนโน', 'Sennosides'), ('cannabi|thc|กัญชา', 'Cannabinoids'), ('ไนอะซี|niacin', 'Niacin (vitamin B3)'), ('เบนโซ|benzoic', 'Benzoic acid'), ('ซอร์บิก|sorbic', 'Sorbic acid'), ('ไนไตร|nitrit', 'Nitrite'), ('ซัลเฟอร์ไดออก|sulfur', 'Sulphur dioxide'), ('โคลิฟอร์ม|coliform', 'Coliform bacteria'), ('e\\. ?coli|อีโคไล', 'E. coli'), ('salmonel|ซาลโม', 'Salmonella'), ('staph|สแตฟ', 'Staphylococcus aureus'), ('แคดเมียม|cadmium', 'Cadmium'), ('ตะกั่ว', 'Lead'), ('ปรอท|mercury', 'Mercury'), ('อะฟลา|aflatox', 'Aflatoxin'), ('ฟอร์มาล|formal', 'Formaldehyde'), ('ยีสต์|เชื้อรา', 'Yeast or mould'), ('ลิสที|ลิสเท|listeri', 'Listeria monocytogenes'), ('บาซิลลัส|bacillus', 'Bacillus cereus')]
+DRUGS = [e for _, e in TH_SUB[:21]]
 TH_FOOD = [('เสริมอาหาร|อาหารเสริม|แคปซูล|capsule', 'Food supplement'), ('กาแฟ|coffee', 'Coffee'), ('โกโก้|cocoa', 'Cocoa'), ('เครื่องดื่ม|น้ำผลไม้', 'Beverage'), ('น้ำดื่ม|น้ำแข็ง|น้ำบริโภค', 'Drinking water or ice'), ('เนื้อ|หมู|ไก่|ไส้กรอก|หมึก|ปลา|กุ้ง', 'Meat or seafood'), ('ก๋วยเตี๋ยว|เส้น|บะหมี่', 'Noodles'), ('ผัก|ผลไม้|พริก', 'Fruit or vegetable')]
 TH_MON = {m: i for i, m in enumerate('ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(), 1)}
 
@@ -48,7 +49,7 @@ TH_MON = {m: i for i, m in enumerate('ม.ค. ก.พ. มี.ค. เม.ย. 
 def th_name(p):
     p = re.sub(r'^\W*\d*[.)]?\s*', '', p)
     p = re.sub(r'^(?:ผลิตภัณฑ์(?:อาหาร)?[^:"“]{0,25}?ฉลาก(?:ระบุ)?|ฉลากระบุ)\s*[:：]?\s*', '', p)
-    p = re.split(r'เลข ?สารบบ|เลขที่ ?อย|เลข ?อย|อย\. ?:|อย\. ?\d|รายงานผล|ส่วนประกอบ|น้ำหนัก|ผลิตโดย|ผลิตจาก|\(ผลิตโดย|จัดจำหน่าย|นำเข้าโดย|วันที่ ?ผลิต|วัน/|วันผลิต|รุ่นการ|LOT|Lot|MFG|MFD|EXP', p)[0]
+    p = re.split(r'เลข ?สารบบ|เลขที่ ?อย|เลข ?อย|อย\. ?:|อย\. ?\d|รายงานผล|ส่วนประกอบ|น้ำหนัก ?(?:สุทธิ|รวม|:)|ผลิตโดย|ผลิตจาก|\(ผลิตโดย|จัดจำหน่าย|นำเข้าโดย|วันที่ ?ผลิต|วัน/|วันผลิต|รุ่นการ|LOT|Lot|MFG|MFD|EXP', p)[0]
     return p.strip(' "“”:-,.')[:140]
 
 
@@ -70,7 +71,10 @@ def thailand():
                 if 'ลำดับ' in c[0] or not find: continue
                 low = find.lower(); sub = [e for rx, e in TH_SUB if re.search(rx, low)]
                 if not sub and re.search('ไม่พบ|ไม่ตรวจพบ', find): continue
-                food = next((e for rx, e in TH_FOOD if re.search(rx, prod.lower())), 'Food supplement' if any(x in sub for x in ('Sibutramine', 'Sildenafil', 'Tadalafil', 'Bisacodyl', 'Finasteride')) else 'Food product')
+                food = next((e for rx, e in TH_FOOD if re.search(rx, prod.lower())), '')
+                if any(x in DRUGS for x in sub) and food not in ('Coffee', 'Cocoa', 'Beverage'): food = 'Food supplement'
+                food = food or 'Food product'
+                if not sub: print('thailand unknown finding:', find[:200])
                 name = th_name(prod); head = '%s: %s' % (food, ', '.join(sub) + ' found in official test' if sub else 'failed official test (see Thai notice)')
                 got[(name, head)] = rec('Thailand FDA', 'Thailand', d, head, u, sub[0] if sub else 'Failed test', food, name, key=u + '#' + name + head)
             out += got.values()
@@ -92,20 +96,19 @@ def saudi():
             try: body = tx(get(url))
             except OSError as e: print('saudi detail', url, e)
             m = re.search(r'Manufactur\w+ Country ([A-Z][A-Za-z ]+?) (?:Related|Manufactur|Comments|Warning|Other)', body)
-            i = body.find(tx(h[1])); main = body[i:i + 1500] if i >= 0 else ''
-            out.append(rec('Saudi Arabia SFDA', 'Saudi Arabia', last, tx(h[1]), url, risk(tx(h[1]), risk(main)), origin=m[1].strip() if m else ''))
+            i = body.lower().find('warning date'); main = body[max(0, i - 2200):i] if i > 0 else ''
+            out.append(rec('Saudi Arabia SFDA', 'Saudi Arabia', last, tx(h[1]), url, risk(tx(h[1]), risk(main)) if 'recall' in tx(h[1]).lower() else risk(tx(h[1]).replace('Recall', ''), risk(main.replace('recall', '').replace('withdraw', ''), 'Warning')), origin=m[1].strip() if m else ''))
         if not last or last < SINCE: break
     return out
 
 
 # ------------------------------------------------------------------ Israel
 def israel():
-    j = json.loads(get('https://www.gov.il/en/api/NewsApi/Index?skip=0&limit=%s&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0' % os.environ.get('IL_LIMIT', '50')))
+    j = json.loads(get('https://www.gov.il/en/api/NewsApi/Index?skip=0&limit=50&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0'))
     out = []
     for r in j['results']:
         t, body = tx(r['Title']), tx((r.get('Description') or '') + ' ' + (r.get('Content') or ''))
-        if os.environ.get('IL_LIMIT'): print('ILT', r['DocPublishedDate'][:10], t, r['NewsTypeDesc'], '||', body[:160])
-        if not re.search(r'recall|cease order|not (?:to )?(?:consume|eat)|food (?:poison|safety|warning)|listeria|salmonella', t.lower()): continue
+        if not re.search(r'recall|cease order|not (?:to )?(?:purchase or )?(?:consume|eat)|against (?:\w+ and )?consuming|food (?:poison|safety|warning)|listeria|salmonella', t.lower()): continue
         if re.search(r'medic|drug|gel\b|cosmetic|tablet|syrup for|device|pharma|cream\b(?! ?cheese)|rabi|shampoo|soap|vaccin|ointment|capsules? of|lotion|eye ', t.lower()): continue
         if not re.search(r'\bfood|\beat|consum|bakery|drink|meat|restaurant|kitchen', (t + ' ' + body).lower()): continue
         out.append(rec('Israel Ministry of Health', 'Israel', r['DocPublishedDate'][:10], t, 'https://www.gov.il/en/pages/' + r['UrlName'], risk(t, risk(body))))
@@ -136,7 +139,7 @@ def nepal():
         if not d or d < SINCE: continue
         foods = []
         for rx, e in NP_FOOD:
-            if re.search(rx, t): foods.append(e)
+            if re.search(rx, t) and not (e == 'Pulses' and 'Mung dal' in foods): foods.append(e)
         what = 'Recall order' if re.search('फिर्ता|रिकल|recall', t, re.I) else 'Sale stopped'
         if re.search('पैठारी.*रोक', t): what = 'Import stopped' + (' and product recall' if what == 'Recall order' else '')
         origin = 'India' if 'भारत' in t else ''
