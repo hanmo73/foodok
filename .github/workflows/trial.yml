@@ -1,0 +1,85 @@
+name: Country trial
+on:
+  push:
+    branches: [ asia2 ]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: |
+          cat > p.py <<'P'
+          import re,html,urllib.request,ssl
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urljoin
+          U='''Philippines https://www.fda.gov.ph/category/advisories/food-advisories/
+          Philippines https://www.fda.gov.ph/wp-json/wp/v2/posts?search=food&per_page=10
+          Philippines https://www.fda.gov.ph/feed/
+          Malaysia https://hq.moh.gov.my/fsq/
+          Malaysia https://hq.moh.gov.my/fsq/food-alert
+          Malaysia https://hq.moh.gov.my/fsq/wp-json/wp/v2/posts?per_page=10
+          Malaysia https://www.moh.gov.my/
+          Thailand https://food.fda.moph.go.th/
+          Thailand https://food.fda.moph.go.th/press-release
+          Thailand https://www.fda.moph.go.th/
+          Thailand https://oryor.com/
+          Thailand https://www.tnfoodalert.net/
+          Indonesia https://www.pom.go.id/siaran-pers
+          Indonesia https://www.pom.go.id/penjelasan-publik
+          Indonesia https://notifikasi.pom.go.id/
+          Indonesia https://klubpompi.pom.go.id/
+          Vietnam https://vfa.gov.vn/
+          Vietnam https://vfa.gov.vn/canh-bao.html
+          Vietnam https://vfa.gov.vn/canh-bao-san-pham-vi-pham.html
+          Vietnam https://congbothucpham.vfa.gov.vn/
+          India https://fssai.gov.in/
+          India https://fssai.gov.in/advisories.php
+          India https://foodrecall.fssai.gov.in/
+          India https://fssai.gov.in/cms/food-recall.php
+          Israel https://www.gov.il/he/collectors/news?officeId=104cb0f4-d65a-4692-b590-94af928c19c0
+          Israel https://www.gov.il/en/api/NewsApi/Index?limit=10&skip=0&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0
+          Israel https://data.gov.il/api/3/action/package_search?q=recall
+          Israel https://data.gov.il/api/3/action/package_search?q=%D7%A8%D7%99%D7%A7%D7%95%D7%9C
+          Saudi https://www.sfda.gov.sa/en/warnings
+          Saudi https://www.sfda.gov.sa/en/warnings?tags=1
+          Saudi https://recalls.sa/
+          Turkey https://guvenilirgida.tarimorman.gov.tr/GuvenilirGida/gkd/TaklitVeyaTagsis
+          Turkey https://guvenilirgida.tarimorman.gov.tr/
+          Macau https://www.iam.gov.mo/foodsafety/e/default.aspx
+          Macau https://www.iam.gov.mo/foodsafety/c/foodalert/list
+          Macau https://www.iam.gov.mo/foodsafety/e/foodalert/list
+          HongKong https://www.cfs.gov.hk/english/rss/rss.html
+          SriLanka https://eohfs.health.gov.lk/food/
+          Bangladesh https://bfsa.gov.bd/
+          Pakistan https://www.punjabfoodauthority.gop.pk/
+          UAE https://www.moccae.gov.ae/en/media-center/news.aspx
+          Kuwait https://www.pafn.gov.kw/
+          Qatar https://www.moph.gov.qa/english/mediacenter/News/Pages/default.aspx
+          Oman https://fsqc.gov.om/
+          Bahrain https://www.moh.gov.bh/
+          Kazakhstan https://www.gov.kz/memleket/entities/kkkbtu?lang=en
+          Asean https://arasff.net/
+          Brunei https://www.bdfa.gov.bn/
+          Brunei https://www.bdfa.gov.bn/food-alert/
+          Cambodia https://ccfdg.gov.kh/en/
+          Nepal https://dftqc.gov.np/'''
+          K='alert|recall|warn|advis|peringat|penarikan|canh-bao|cảnh báo|thu hồi|เรียกคืน|เตือน|ריקול|تحذير|警|回收|taklit|unsafe|violat'
+          def f(l):
+              c,u=l.split()
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'}),timeout=45);t=r.read().decode('utf-8','ignore')
+              except Exception as e: return '## %s %s ERR %s'%(c,u,str(e)[:90])
+              o=['## %s %s %s %s'%(c,u,r.status,len(t))]
+              if t.lstrip()[:1] in '[{': return o[0]+'\n   JSON '+t[:500].replace('\n',' ')
+              o[0]+=' T:'+' '.join(re.findall('<title[^>]*>(.*?)</title>',t,re.S)[:1]).strip()[:80]
+              n=0
+              for h,x in re.findall(r'<a[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',t,re.S):
+                  x=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',x))).strip()
+                  if re.search(K,(h+' '+x).lower()):
+                      n+=1
+                      if n<13: o.append('   %s | %s'%(urljoin(u,h)[:130],x[:110]))
+              return '\n'.join(o)
+          with ThreadPoolExecutor(8) as e:
+              for x in e.map(f,[l.strip() for l in U.split('\n')]): print(x)
+          P
+          python3 p.py
