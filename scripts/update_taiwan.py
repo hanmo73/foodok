@@ -27,14 +27,14 @@ P = [
  ('咖啡', 'Coffee', CO, '09|21'), ('抹茶', 'Matcha', CO, ''), ('伯爵|紅茶|綠茶|金萱|阿薩姆', 'Tea', CO, '09|21'), ('可可|巧克力', 'Chocolate and cocoa', CO, '18'), ('胡椒', 'Pepper', HE, '09'), ('肉桂', 'Cinnamon', HE, ''), ('砂仁|荳蔻|豆蔻', 'Cardamom', HE, ''), ('胡荽|芫荽', 'Coriander', HE, ''), ('馬芹|孜然', 'Cumin', HE, ''), ('茴香|八角', 'Star anise and fennel', HE, ''), ('南薑|薑片', 'Ginger and galangal', HE, ''), ('薑黃', 'Turmeric', HE, ''),
  ('咖[哩喱]', 'Curry powder', HE, '09'), ('月桂葉', 'Bay leaves', HE, ''), ('百里香', 'Thyme', HE, ''), ('痲瘋柑|麻瘋柑', 'Kaffir lime leaves', HE, ''), ('', 'Spices', HE, '09'),
  ('米餅|米果', 'Rice crackers', CE, ''), ('香米|糙米|黑糙|紫米|白米|^米$|黑糯|歐米', 'Rice', CE, ''), ('炒粿條', 'Rice noodles', CE, ''), ('玉米澱粉', 'Corn starch', CE, ''), ('玉米|玉蜀黍', 'Corn', CE, '10'), ('麥', 'Wheat', CE, '10'), ('', 'Grains', CE, '10'),
- ('西洋參|人參', 'Ginseng', HE, ''), ('桂花', 'Osmanthus flowers', HE, ''), ('玫瑰', 'Rose flowers', HE, '12'), ('薄荷', 'Mint', HE, ''), ('羅勒', 'Basil', HE, ''), ('花椒', 'Sichuan pepper', HE, ''), ('仙草|涼粉草', 'Grass jelly herb', HE, ''), ('蒟蒻', 'Konjac', FR, ''), ('枸杞', 'Goji berries', FR, ''), ('茶籽', 'Tea seeds', NU, ''), ('菊花', 'Chrysanthemum', HE, ''), ('', 'Herbs and plant material', HE, '12'), ('萃取|提取', 'Plant extract', SU, '13'), ('', 'Plant extract', SU, '13'),
+ ('西洋參|人參', 'Ginseng', HE, ''), ('桂花', 'Osmanthus flowers', HE, ''), ('玫瑰', 'Rose flowers', HE, '12'), ('薄荷', 'Mint', HE, ''), ('羅勒', 'Basil', HE, ''), ('花椒', 'Sichuan pepper', HE, ''), ('仙草|涼粉草', 'Grass jelly herb', HE, ''), ('蒟蒻', 'Konjac', FR, ''), ('靈芝', 'Reishi mushroom', HE, ''), ('枸杞', 'Goji berries', FR, ''), ('茶籽', 'Tea seeds', NU, ''), ('菊花', 'Chrysanthemum', HE, ''), ('', 'Herbs and plant material', HE, '12'), ('萃取|提取', 'Plant extract', SU, '13'), ('', 'Plant extract', SU, '13'),
  ('木薯|樹薯', 'Cassava chips', CE, ''), ('蝦', 'Shrimp crackers', CE, '19'), ('魚餅|魚味', 'Fish crackers', CE, '19'), ('奶粉', 'Milk powder', MI, '19'), ('麵', 'Noodles and dough', CE, '19'), ('', 'Biscuits and snacks', CE, '19'), ('', 'Candy', CE, '17'), ('', 'Starch', CE, '11'),
  ('香蕉', 'Banana product', FR, '20'), ('波羅蜜', 'Jackfruit', FR, ''), ('龍眼', 'Longan', FR, ''), ('竹筍', 'Bamboo shoots', FR, ''), ('汁', 'Fruit juice', DR, '2009'), ('', 'Processed fruit and vegetables', FR, '20'),
  ('醬油|調味液', 'Soy sauce', SA, '2103'), ('香蕉醬', 'Banana sauce', SA, ''), ('芥末', 'Mustard and wasabi', SA, ''), ('', 'Sauces and seasonings', SA, '2103'), ('', 'Soup', SA, '2104'), ('醋', 'Vinegar', SA, ''), ('美乃滋|沙拉醬', 'Mayonnaise and dressings', SA, ''), ('膠原蛋白|口含片|維生素|營養', 'Food supplements', SU, ''), ('', 'Prepared foods', OT, '21'), ('', 'Beverages', DR, '2201|2202'), ('', 'Alcoholic drinks', AL, '22'), ('', 'Food additive', OT, '28|29|32|33|35|38')]
 PEST, VET, ADD, BAC, MYC, HM, CHE, OTH, PAR = ('Pesticide residues', 'Veterinary drug residues', 'Additives and colours', 'Bacteria and mold', 'Mycotoxins', 'Heavy metals', 'Chemical contaminants', 'Other', 'Animal disease and parasites')
 R = [('甲基汞|汞', HM, 'Mercury over limit'), ('鎘', HM, 'Cadmium over limit'), ('鉛', HM, 'Lead over limit'), ('砷', HM, 'Arsenic over limit'), ('二氧化硫', ADD, 'Sulfur dioxide over limit'), ('對羥苯甲酸', ADD, 'Parabens outside standard'), ('(?<!羥)苯甲酸', ADD, 'Benzoic acid outside standard'), ('己二烯酸', ADD, 'Sorbic acid outside standard'), ('去水醋酸', ADD, 'Dehydroacetic acid outside standard'), ('丙酸', ADD, 'Propionic acid outside standard'), ('水楊酸', ADD, 'Salicylic acid not permitted'), ('雙十二烷基|硫胺明|噻胺', ADD, 'Thiamine dilaurylsulfate outside standard'),
  ('蘇丹', ADD, 'Sudan dye detected'), ('著色劑|莧菜紅|食用黃色|食用紅色|食用藍色|橙黃', ADD, 'Colour not permitted'), ('糖精', ADD, 'Saccharin outside standard'), ('磺醯胺酸|甜精', ADD, 'Cyclamate outside standard'), ('甜菊', ADD, 'Steviol glycosides outside standard'), ('甜味劑|醋磺內酯鉀|阿斯巴甜|蔗糖素|二氫查', ADD, 'Sweetener outside standard'), ('銅葉綠素', ADD, 'Copper chlorophyll detected'), ('磷酸', ADD, 'Phosphates outside standard'), ('螢光增白', CHE, 'Fluorescent whitening agent detected'),
- ('蒸發殘渣|過錳酸鉀|高錳酸鉀|氯仿可溶|三聚氰胺|溶出', CHE, 'Migration from food contact material over limit'), ('大腸桿菌', BAC, 'E. coli over limit'), ('沙門氏', BAC, 'Salmonella detected'), ('李斯特', BAC, 'Listeria detected'), ('腸桿菌|生菌數|弧菌|葡萄球菌', BAC, 'Bacteria over limit'), ('縮水甘油', CHE, 'Glycidyl esters over limit'), ('環氧乙烷', CHE, 'Ethylene oxide detected'), ('苯.?a.?駢芘', CHE, 'Benzo[a]pyrene over limit'), ('戴奧辛', CHE, 'Dioxins over limit'), ('配醣生物鹼|茄鹼', CHE, 'Glycoalkaloids over limit'),
+ ('蒸發殘渣|過錳酸鉀|高錳酸鉀|氯仿可溶|三聚氰胺|溶出', CHE, 'Migration from food contact material over limit'), ('大腸桿菌', BAC, 'E. coli over limit'), ('沙門氏', BAC, 'Salmonella detected'), ('李斯特', BAC, 'Listeria detected'), ('(?<!大)腸桿菌|生菌數|弧菌|葡萄球菌', BAC, 'Bacteria over limit'), ('縮水甘油', CHE, 'Glycidyl esters over limit'), ('環氧乙烷', CHE, 'Ethylene oxide detected'), ('苯.?a.?駢芘', CHE, 'Benzo[a]pyrene over limit'), ('戴奧辛', CHE, 'Dioxins over limit'), ('配醣生物鹼|茄鹼', CHE, 'Glycoalkaloids over limit'),
  ('黃麴毒素', MYC, 'Aflatoxin over limit'), ('赭麴毒素', MYC, 'Ochratoxin A over limit'), ('毒素', MYC, 'Mycotoxin over limit'), ('住肉孢子蟲', PAR, 'Sarcocystis parasite detected'), ('恩氟', VET, 'Enrofloxacin residue'), ('硝基.喃|AOZ|AMOZ|SEM', VET, 'Nitrofuran residue'), ('孔雀.?綠', VET, 'Malachite green residue'), ('氯黴素', VET, 'Chloramphenicol residue'), ('萊克多巴胺', VET, 'Ractopamine residue'), ('銫|放射', CHE, 'Radioactivity over limit')]
 GENERIC = ('Sweetener outside standard', 'Mycotoxin over limit', 'Colour not permitted', 'Migration from food contact material over limit')
 # used only if the detail text did not match anything above
@@ -61,6 +61,8 @@ def reason(why, det, names):
         for m in re.finditer(r'(?<![A-Za-z])((?:\d(?:,\d)*-)?[A-Z][A-Za-z-]{2,}|\d(?:,\d)*-[A-Za-z]{1,}[A-Za-z-]*)(?=[ \d])', rest):
             found.append((det.find(m.group(1)), m.group(1).replace('2-phenyl', '2-Phenyl')))
         for _, en in sorted(found): add(PEST, en + ' residue over limit')
+        left = [z for z in re.findall(r'([\u4e00-\u9fff‧]{2,12}) *(?=\d[\d.]* *ppm)', re.sub('檢出|殘留|農藥|及|與|成分', ' ', rest))]
+        if left: UNKNOWN.setdefault('pesticide name', []).extend(left)
     for rx, g, h in R:
         if h in GENERIC and g in gs: continue
         if '農藥' in why and h.startswith('Phosphates'): continue
@@ -82,6 +84,8 @@ def main():
     for r in rows(13):
         z, e = (r.get('普通名稱') or '').strip(), (r.get('國際普通名稱') or '').strip()
         if len(z) > 1 and e: names[z] = e[0].upper() + e[1:]
+    # banned or renamed pesticides that are not in the residue-limit list
+    names.update({'陶斯松': 'Chlorpyrifos', '普硫松': 'Prothiofos', '芬普蟎': 'Fenpyroximate', '蟎離丹': 'Chinomethionat', '賽芬蟎': 'Cyflumetofen'})
     print('pesticide names', len(names))
     names = dict(sorted(names.items(), key=lambda x: -len(x[0])))
     since = '%d-01-01' % (date.today().year - 1)
