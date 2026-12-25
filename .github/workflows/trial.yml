@@ -2,14 +2,23 @@ name: Country trial
 on:
   push:
     branches: [ south ]
-permissions:
-  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 scripts/update_southamerica.py --debug
       - run: |
-          git config user.name github-actions; git config user.email actions@users.noreply.github.com
-          git add southamerica.json; git commit -m "trial output [skip ci]"; git push
+          cat > p.py <<'P'
+          import re,html,urllib.request,time
+          for u in ('https://www.gov.br/anvisa/pt-br/assuntos/alimentos/ultimas-noticias','https://www.gov.br/anvisa/pt-br/assuntos/alimentos/ultimas-noticias?b_start:int=30','https://www.gov.br/anvisa/pt-br/assuntos/alimentos'):
+            for k in range(4):
+              time.sleep(5+10*k)
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'}),timeout=60);t=r.read().decode('utf-8','ignore')
+                  print('##',u,r.status,r.geturl(),len(t),re.findall('<title>(.*?)</title>',t,re.S)[:1])
+                  l=re.findall(r'noticias-anvisa/20\d\d/[^"]+',t); print(len(l),len(set(l)),l[:3]); 
+                  i=t.find('noticias-anvisa/202')
+                  if i>0: print('RAW',re.sub(r'\s+',' ',t[max(0,i-700):i+2200])); j=t.find('b_start'); print('PAG',re.sub(r'\s+',' ',t[j-300:j+300]))
+                  break
+              except Exception as e: print('ERR',u,e)
+          P
+          python3 p.py
