@@ -5,9 +5,9 @@ import html, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime
 
 SINCE = '%d-01-01' % (date.today().year - 1)
-KIND = [('allergen|undeclared|incorrectly declared|not declared|not mentioned|gluten|hazelnut|peanut', 'Undeclared allergen'), ('listeria|salmonella|coli|microb|mould|mold|bacter|virus|hepatitis|botul|cereulide|norovirus|yeast|cronobacter|under-?process|stec', 'Microbial contamination'),
- ('foreign|glass|metal|plastic|rubber|wood|stone|insect|wire', 'Foreign matter'), ('toxin|histamine|chemical|aflatoxin|lead\\b|cadmium|arsenic|unapproved|unauthorised|prohibited|illegal|alkaloid|ethylene|pesticide|sildenafil|thc|cannabi|abrus|chlorate|medicin|vitamin|patulin|mercury|poison', 'Chemical or toxin'),
- ('label|use-by|best before|date mark', 'Labelling'), ('packag|seal|ferment|spoil|chok|burst|leak|quality', 'Packaging or quality fault')]
+KIND = [('allergen|undeclared|incorrectly declared|not declared|not mentioned|gluten|hazelnut|peanut', 'Undeclared allergen'), ('listeria|salmonella|coli|microb|mould|mold|bacter|virus|hepatitis|botul|cereulide|norovirus|yeast|cronobacter|bacillus|cereus|under-?cooked|under-?process|stec', 'Microbial contamination'),
+ ('foreign|glass|metal|plastic|rubber|wood|stone|insect|beetle|larva|wire', 'Foreign matter'), ('toxin|histamine|chemical|aflatoxin|lead\\b|cadmium|arsenic|unapproved|unauthorised|prohibited|illegal|alkaloid|ethylene|pesticide|sildenafil|thc|cannabi|abrus|chlorate|medicin|vitamin|patulin|mercury|poison|mineral oil|moah|glycerol|sulphite|microwave', 'Chemical or toxin'),
+ ('unregistered|not registered|unapproved establishment', 'Not registered or approved'), ('label|declaration|declared|use-by|best before|date mark', 'Labelling'), ('packag|seal|ferment|spoil|chok|burst|leak|quality', 'Packaging or quality fault')]
 
 
 def get(u):
@@ -30,6 +30,9 @@ def day(s):
     except ValueError: return ''
 
 
+COUNTRY = {'UK': 'United Kingdom', 'USA': 'United States', 'US': 'United States', 'United States of America': 'United States', 'Viet Nam': 'Vietnam', 'Korea': 'South Korea', 'Republic of Korea': 'South Korea', 'England': 'United Kingdom', 'Scotland': 'United Kingdom', 'Northern Ireland': 'United Kingdom', 'Great Britain': 'United Kingdom', 'Türkiye': 'Turkey', 'The Netherlands': 'Netherlands', 'Holland': 'Netherlands'}
+
+
 def kind(*texts):
     for t in texts:
         for rx, k in KIND:
@@ -40,21 +43,26 @@ def kind(*texts):
 def nz(u):
     t = get(u); t = t[t.find('<h1'):]
     h, st, body = one(r'<h1[^>]*>(.*?)</h1>', t), one(r'strapline-intro[^>]*>(.*?)</div>', t), tx(t[:t.find('Who to contact')])
-    m = re.search(r'imported from ((?:the )?[A-Z][\w-]+(?: [A-Z][\w-]+)*)', body)
-    o = re.sub(r'^the ', '', m[1]) if m else ''
-    o = {'UK': 'United Kingdom', 'USA': 'United States', 'US': 'United States', 'United States of America': 'United States', 'Viet Nam': 'Vietnam', 'Korea': 'South Korea', 'Republic of Korea': 'South Korea', 'England': 'United Kingdom', 'Scotland': 'United Kingdom', 'Türkiye': 'Turkey'}.get(o, o)
-    c = re.search(r'20\d\d,? by (.*?)\.?$', st)
+    m = re.search(r'imported from (?:the )?([A-Z][\w-]+(?: (?!The\b|This\b|It\b|There\b|No\b|If\b)[A-Z][\w-]+)*)', body)
+    o = COUNTRY.get(m[1], m[1]) if m else ''
+    c = re.search(r'20\d\d,? by (.*?)(?: Updated\b.*)?\.?$', st)
     r = re.search(r'recalled\s+(.*)$', h)
-    return {'d': day(st), 's': h, 't': kind(r[1] if r else '', body[:900]), 'p': '', 'c': (c[1] if c else '')[:90], 'o': [o] if o else [], 'u': u}
+    # the reason is in the title, or in the introduction, or in a sentence that states it; packaging text is never used
+    why = r[1] if r else ''
+    if not why:
+        z = [q for q in re.split(r'(?<=[.!?]) ', st + ' ' + body) if re.search(r'due to|because|may contain|as (?:it|they|the product)|possible presence|undeclared|not declared|not (?:listed|mentioned)', q) and not re.search(r'illness|does not affect|Customers|refund', q)]
+        why = z[0] if z else ''
+    return {'d': day(st) or day(body[:600]), 's': h, 't': kind(why), 'p': '' if r else why[:260], 'c': (c[1] if c else '')[:90], 'o': [o] if o else [], 'u': u}
 
 
 def ie(u):
     t = get(u); t = t[t.find('<article'):]; t = t[:t.find('</article>')]
     row = lambda k: one(r'<strong>\s*%s[^<]*</strong></td>\s*<td[^>]*>(.*?)</td>' % k, t)
-    h, msg = one(r'<h2[^>]*>(.*?)</h2>', t), row('Message')
+    h, msg = one(r'<h2[^>]*>(.*?)</h2>', t), one(r'>\s*Message\s*:?(.*?)(?:Nature\s+Of\s+Danger|Action\s+Required|$)', t).strip(' :')
     m = re.search(r'due to (.*)$', h)
     k = 'Undeclared allergen' if '/allergen-alerts/' in u else kind(m[1] if m else '', h, msg)
     co = row('Country Of Origin')
+    co = COUNTRY.get(co, co)
     return {'d': day(one(r'<p class="date">(.*?)</p>', t)), 's': h, 't': k, 'p': msg[:260], 'c': '', 'o': [co] if re.match(r'[A-Z][A-Za-z ]{2,30}$', co) else [], 'u': u}
 
 
