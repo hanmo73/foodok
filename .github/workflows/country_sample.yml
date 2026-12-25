@@ -10,8 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/update_taiwan.py
-      - run: python3 scripts/update_australia.py
-      - run: python3 scripts/update_france.py
+      - run: |
+          python3 - <<'P'
+          import re,urllib.request
+          g=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'})).read().decode()
+          a=re.findall(r'<article class="recall-card.*?</article>',g('https://www.foodstandards.gov.au/food-recalls/recall-alert?page=8'),re.S)
+          x=re.sub(r'\s+',' ',a[0]); print('AUCARD',x[:1500])
+          t=g('https://www.foodstandards.gov.au'+re.search(r'title"><a href="([^"]+)',a[0])[1]); i=t.find('<main'); print('AUPAGE',re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',re.sub('<script.*?</script>','',t[i:],flags=re.S)))[:1500])
+          P
       - run: |
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
           git add *.json; git commit -m "trial output [skip ci]"; git push
