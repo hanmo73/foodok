@@ -13,7 +13,7 @@ jobs:
       - name: Build Singapore data
         run: |
           RC=0
-          python3 scripts/update_singapore.py > out.txt 2>&1 || RC=$?
+          python3 scripts/update_singapore.py 2>&1 | tee out.txt || RC=$?
           { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $RC
       - name: Commit
