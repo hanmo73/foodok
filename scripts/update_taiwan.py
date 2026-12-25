@@ -61,8 +61,10 @@ def reason(why, det, names):
         for m in re.finditer(r'(?<![A-Za-z])((?:\d(?:,\d)*-)?[A-Z][A-Za-z-]{2,}|\d(?:,\d)*-[A-Za-z]{1,}[A-Za-z-]*)(?=[ \d])', rest):
             found.append((det.find(m.group(1)), m.group(1).replace('2-phenyl', '2-Phenyl')))
         for _, en in sorted(found): add(PEST, en + ' residue over limit')
-        left = [z for z in re.findall(r'([\u4e00-\u9fff‧]{2,12}) *(?=\d[\d.]* *ppm)', re.sub('檢出|殘留|農藥|及|與|成分', ' ', rest))]
-        if left: UNKNOWN.setdefault('pesticide name', []).extend(left)
+        head = re.split('依據|依業者|業者所|業者檢', rest)[0]
+        left = [z for z in re.findall(r'([\u4e00-\u9fff‧]{2,12}|\b[a-z]{6,}) *(?=\d[\d.]* *ppm)', re.sub('檢出|殘留|農藥|及|與|成分', ' ', head)) if '代謝物' not in z and '容許量' not in z]
+        if left and found:
+            add(PEST, 'Other pesticide (see Chinese notice)'); UNKNOWN.setdefault('pesticide name', []).extend(left)
     for rx, g, h in R:
         if h in GENERIC and g in gs: continue
         if '農藥' in why and h.startswith('Phosphates'): continue
@@ -85,7 +87,7 @@ def main():
         z, e = (r.get('普通名稱') or '').strip(), (r.get('國際普通名稱') or '').strip()
         if len(z) > 1 and e: names[z] = e[0].upper() + e[1:]
     # banned or renamed pesticides that are not in the residue-limit list
-    names.update({'陶斯松': 'Chlorpyrifos', '普硫松': 'Prothiofos', '芬普蟎': 'Fenpyroximate', '蟎離丹': 'Chinomethionat', '賽芬蟎': 'Cyflumetofen'})
+    names.update({'陶斯松': 'Chlorpyrifos', '普硫松': 'Prothiofos', '芬普蟎': 'Fenpyroximate', '蟎離丹': 'Chinomethionat', '賽芬蟎': 'Cyflumetofen', '二氯松': 'Dichlorvos', '必芬蟎': 'Bifenazate', '毆蟎多': 'Etoxazole', '歐殺松': 'Acephate'})
     print('pesticide names', len(names))
     names = dict(sorted(names.items(), key=lambda x: -len(x[0])))
     since = '%d-01-01' % (date.today().year - 1)
