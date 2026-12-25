@@ -2,7 +2,7 @@
 """
 foodok.org - static page generator.
 
-Reads china.json, europe.json, korea.json from the repo root and writes
+Reads china.json, europe.json, korea.json, japan.json from the repo root and writes
 static HTML pages (origin country, food category, hazard, product topic and
 country+category combinations), an /explore/ hub page, seo.css and
 sitemap-pages.xml.
@@ -34,6 +34,7 @@ SOURCES = {
     "china": ("China customs (GACC)", "China"),
     "eu": ("EU RASFF", "the EU"),
     "korea": ("South Korea MFDS", "South Korea"),
+    "japan": ("Japan MHLW", "Japan"),
 }
 
 COUNTRY_FIX = {
@@ -127,6 +128,10 @@ def build_records():
         recs.append(dict(src="korea", date=r["d"], text=r["s"], cat=r["f"],
                          origins=[norm_country(r["o"])], hazards=list(r["g"]),
                          product=parse_product(r["s"])))
+    for r in load("japan.json"):
+        recs.append(dict(src="japan", date=r["d"], text=r["s"], cat=r["f"],
+                         origins=[norm_country(r["o"])], hazards=list(r["g"]),
+                         product=parse_product(r["s"])))
     for r in recs:
         r["origins"] = [o for o in r["origins"] if o.lower() not in SKIP_COUNTRY]
         r["hazards_named"] = [h for h in r["hazards"] if h not in SKIP_HAZARD]
@@ -194,7 +199,7 @@ def page(title, desc, path, crumbs, body):
 <p class="crumbs">{crumb_html}</p>
 {body}
 </main>
-<footer><div>foodok compiles public border notices from China customs (GACC), the EU RASFF portal and South Korea MFDS. It is not an official source. Check the original notice before you make a trade decision.</div></footer>
+<footer><div>foodok compiles public border notices from China customs (GACC), the EU RASFF portal, South Korea MFDS and Japan MHLW. It is not an official source. Check the original notice before you make a trade decision.</div></footer>
 </body>
 </html>
 """
@@ -276,7 +281,7 @@ class Site:
         for r in rs:
             by[r["src"]].append(r)
         rows = ""
-        for key in ("china", "eu", "korea"):
+        for key in ("china", "eu", "korea", "japan"):
             if key not in by:
                 continue
             ds = sorted(r["date"] for r in by[key])
@@ -323,6 +328,8 @@ class Site:
             parts.append(f"{n(by['eu'])} from the EU RASFF system")
         if by.get("korea"):
             parts.append(f"{n(by['korea'])} from South Korea MFDS")
+        if by.get("japan"):
+            parts.append(f"{n(by['japan'])} from Japan MHLW")
         s = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
         hz = Counter(h for r in rs for h in r["hazards_named"])
         top = ""
@@ -363,12 +370,12 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         sections += self.count_table(
-            "Products named most often (China and Korea notices)", prods, sum(prods.values()) or 1, "Product",
+            "Products named most often (China, Korea and Japan notices)", prods, sum(prods.values()) or 1, "Product",
             linker=lambda p: self.u_product(prod_link[p]) if prod_link.get(p) in self.products else None, limit=8)
         title = f"{o} food exports: border rejections and alerts | foodok"
         s, _ = self.facts(rs)
         desc = (f"{n(len(rs))} public food safety notices for {o}-origin products from China customs, "
-                f"the EU and South Korea, by food type and reason.")
+                f"the EU, South Korea and Japan, by food type and reason.")
         intro = (f"foodok holds {{n}} public notices about {escape(o)}-origin food products: {{s}}."
                  "{top}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (o, None)],
@@ -386,7 +393,7 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         title = f"{c}: border rejections and food safety alerts | foodok"
-        desc = (f"{n(len(rs))} public notices on {c.lower()} from China customs, the EU and South Korea: "
+        desc = (f"{n(len(rs))} public notices on {c.lower()} from China customs, the EU, South Korea and Japan: "
                 "top origins, reasons and the latest cases.")
         intro = (f"foodok holds {{n}} public notices in the category {escape(c.lower())}: {{s}}.{{top}}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (c, None)],
@@ -401,7 +408,7 @@ class Site:
             "Food types affected", Counter(r["cat"] for r in rs), len(rs), "Food category",
             linker=lambda c: self.u_cat(c))
         title = f"{h}: why food shipments get rejected | foodok"
-        desc = (f"{n(len(rs))} notices from China, the EU and South Korea where the reason was "
+        desc = (f"{n(len(rs))} notices from China, the EU, South Korea and Japan where the reason was "
                 f"{h.lower()}: origins, food types and recent cases.")
         intro = (f"foodok holds {{n}} public notices where the stated reason was {escape(h.lower())}: {{s}}.")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (h, None)],
@@ -419,8 +426,8 @@ class Site:
         rel = [(f"All {o} notices", self.u_origin(o)), (f"All {c.lower()} notices", self.u_cat(c))]
         sections += "<h2>Related pages</h2>" + link_list(rel)
         title = f"{o} {c.lower()}: rejections and alerts | foodok"
-        desc = (f"{n(len(rs))} public notices on {o}-origin {c.lower()} from China customs, the EU and "
-                "South Korea, with reasons and recent cases.")
+        desc = (f"{n(len(rs))} public notices on {o}-origin {c.lower()} from China customs, the EU, "
+                "South Korea and Japan, with reasons and recent cases.")
         intro = (f"foodok holds {{n}} public notices on {escape(c.lower())} from {escape(o)}: {{s}}.{{top}}")
         self.finish(title, desc, path,
                     [("foodok", "/"), ("Explore", "/explore/"), (o, self.u_origin(o)), (c, None)],
@@ -435,7 +442,7 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         title = f"{name}: border rejections and food safety alerts | foodok"
-        desc = (f"{n(len(rs))} public notices on {name.lower()} from China customs, the EU and South Korea: "
+        desc = (f"{n(len(rs))} public notices on {name.lower()} from China customs, the EU, South Korea and Japan: "
                 "which origins, which reasons, and the latest cases.")
         intro = (f"foodok holds {{n}} public notices that mention {escape(name.lower())}: {{s}}.{{top}}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (name, None)],
@@ -448,7 +455,7 @@ class Site:
 
         body = ["<h1>Explore food safety notices</h1>",
                 "<p class=\"lede\">Browse public rejection and alert notices from China customs, the EU "
-                "RASFF system and South Korea MFDS by origin country, food type, reason and product.</p>"]
+                "RASFF system, South Korea MFDS and Japan MHLW by origin country, food type, reason and product.</p>"]
         body.append("<h2>Origin countries</h2>" + link_list(
             top_items(self.origins, self.u_origin)))
         body.append("<h2>Food categories</h2>" + link_list(
@@ -460,13 +467,13 @@ class Site:
         body.append("<h2>Products</h2>" + link_list(topics))
         prods = [(f"{nm} ({n(len(v))})", self.u_product(sl))
                  for sl, (nm, v) in sorted(self.products.items(), key=lambda kv: -len(kv[1][1]))]
-        body.append("<h2>More products named in China and Korea notices</h2>" + link_list(prods))
+        body.append("<h2>More products named in China, Korea and Japan notices</h2>" + link_list(prods))
         combos = [(f"{o}: {c.lower()} ({n(len(v))})", self.u_combo(o, c))
                   for (o, c), v in sorted(self.combos.items(), key=lambda kv: -len(kv[1]))]
         body.append("<h2>Origin and food type</h2>" + link_list(combos))
         write("explore/index.html", page(
             "Explore food safety rejections by country, food type and reason | foodok",
-            "Browse public food rejection and alert notices from China, the EU and South Korea by origin, "
+            "Browse public food rejection and alert notices from China, the EU, South Korea and Japan by origin, "
             "food type, reason and product.", "/explore/",
             [("foodok", "/"), ("Explore", None)], "\n".join(body)))
 
