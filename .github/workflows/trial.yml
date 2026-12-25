@@ -14,10 +14,11 @@ jobs:
                   r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)','Accept':'*/*'}),timeout=60); return r.status,r.geturl(),r.read().decode('utf-8','ignore')
               except Exception as e: return str(e)[:90],'',''
           tx=lambda t:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub('<(script|style).*?</\\1>','',t,flags=re.S))))
-          for n,u in [('CO','https://app.invima.gov.co/alertas/alertas-alimentos-bebidas'),('CO2','https://www.invima.gov.co/alertas-sanitarias'),
-            ('CL','https://www.minsal.cl/wp-json/wp/v2/posts?search=alerta%20alimentaria&per_page=5&_fields=date,title,link,excerpt'),('CL2','https://www.minsal.cl/?s=alerta+alimentaria'),('CL3','https://www.achipia.gob.cl/'),('CL4','https://www.sernac.cl/portal/619/w3-propertyvalue-67170.html'),
-            ('BR','https://dados.anvisa.gov.br/dados/'),('BR2','https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/produtos-irregulares'),('BR3','https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026'),('BR4','https://www.gov.br/anvisa/pt-br/assuntos/alimentos'),
-            ('AR','https://www.argentina.gob.ar/anmat/alertas'),('AR2','https://www.argentina.gob.ar/anmat/regulados/alimentos/alertas'),('AR3','https://www.argentina.gob.ar/anmat/noticias'),('PE','https://www.digesa.minsa.gob.pe/alertas/'),('PE2','https://www.gob.pe/institucion/digesa/noticias'),('UY','https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias?search=alimentos'),('EC','https://www.controlsanitario.gob.ec/alertas-sanitarias/')]:
-              s,f,t=g(u); b=t[max(0,t.find('<main')):] ; print('###',n,s,len(t),f,'\n   ',(tx(b) if n!='CL' else t)[:900])
-              l=[a for a in dict.fromkeys(re.findall(r'href="([^"]+)"',b)) if re.search('alert|aliment|irregul|recolh|prohib|anmat-',a,re.I)]; print('    LINKS',len(l),l[:14])
+          s,f,t=g('https://www.invima.gov.co/alertas-sanitarias?direccion=da&tipo=alerta'); b=t[t.find('<main'):]
+          i=b.find('/pdf'); print('CO',s,re.findall(r'([\d.]+) documentos',tx(b)),re.findall(r'href="(\?[^"]*|/alertas-sanitarias\?[^"]*)"',b)[-12:]); print('RAW',re.sub(r'\s+',' ',b[max(0,i-1700):i+300]))
+          u=re.findall(r'href="(/alertas-sanitarias/[a-z][^"]+)"',b); print(len(u),u[:4]); s,f,t=g('https://www.invima.gov.co'+u[1]); print('COP',tx(t[t.find('<main'):])[:1500])
+          for u in ['https://www.argentina.gob.ar/anmat/alertas/alimentos','https://www.argentina.gob.ar/anmat/alertas/alimentos?page=1']:
+              s,f,t=g(u); b=t[t.find('<main'):]; print('AR',s,len(t),tx(b)[:1600]); print(re.findall(r'href="([^"]*page=[^"]*)"',t)[:8]); i=b.find('/noticias/'); print('RAW',re.sub(r'\s+',' ',b[max(0,i-400):i+900]))
+          for u in ['https://www.gov.br/anvisa/pt-br/assuntos/alimentos/ultimas-noticias','https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/RSS','https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/RSS','https://www.gov.br/anvisa/pt-br/@@search?SearchableText=recolhimento+alimento&sort_on=Date','https://www.gov.br/anvisa/pt-br/search_rss?SearchableText=recolhimento%20alimento&sort_on=Date&sort_order=reverse','https://www.minsal.cl/search/alerta+alimentaria/feed/rss2/','https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-vegetal/recall']:
+              s,f,t=g(u); print('###',s,len(t),u); i=t.find('<item'); print((re.sub(r'\s+',' ',t[i:i+1500]) if i>0 else tx(t[t.find('<main'):])[:900]))
           P
