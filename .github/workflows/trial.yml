@@ -18,38 +18,37 @@ jobs:
           tx=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',s,flags=re.S))).strip()
           def raw(n,u,key,a=600,b=1800):
               t=g(u); i=t.find(key); print('##',n,u,len(t),i); print(re.sub(r'\s+',' ',t[max(0,i-a):i+b]) if i>=0 else tx(t)[:600]); return t
-          raw('IL','https://www.gov.il/en/api/NewsApi/Index?limit=50&skip=0&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0','page_size',50,300)
-          seen=0
-          for k in range(0,400,10):
-              t=g('https://www.gov.il/en/api/NewsApi/Index?limit=10&skip=%d&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0'%k)
-              try: d=json.loads(t); rs=d['results']
-              except Exception as e: print('IL bad',k,t[:300]); break
-              if k in(0,10): print('ILP',d.get('total'),d.get('pages'),d.get('page_size'),d.get('start_index'))
-              for r in rs: print('IL',r['DocPublishedDate'][:10],r['Title'][:150],r['UrlName'],r['NewsTypeDesc'])
-              if not rs or rs[-1]['DocPublishedDate']<'2025-01-01': break
-          t=g('https://www.pafn.gov.kw/'); print('## KW',len(t))
-          for u,x in re.findall(r'<a[^>]*href="([^"]*NewsID=\d+)"[^>]*>(.*?)</a>',t,re.S):
-              x=tx(x)
-              if re.search('تحذير|سحب|استدعاء',x): print('  ',u,x[:200])
-          for q in (498,557,443): x=tx(g('https://www.pafn.gov.kw/AR/News/Details?NewsID=%d'%q)); i=x.find('تحذير'); print('KWD',q,len(x),x[i-100:i+900])
-          raw('BH','https://www.moh.gov.bh/HealthInfo/RecallsAndSafetyAlerts','<table',200,3000)
-          raw('KH','https://ccfdg.moc.gov.kh/en/products-recall/','recall/',200,2500)
-          raw('BN','https://bdfa.gov.bn/news/','recall',400,1500)
-          raw('MY','https://hq.moh.gov.my/fsq/asean-rapid-alert-system-for-food-and-feed-arasff-','<table',200,2000)
-          t=g('https://dftqc.gov.np/'); print('## NP')
-          for u,x in re.findall(r'<a[^>]*href="([^"]*notice-details[^"]*)"[^>]*>(.*?)</a>',t,re.S): print('  ',u,tx(x)[:140])
-          raw('NPD','https://dftqc.gov.np/notice-details/386/03415913','फिर्ता',200,2500)
-          for p in range(1,6):
-              t=g('https://www.pom.go.id/penjelasan-publik?page=%d'%p)
-              for u in sorted(set(re.findall(r'href="(https://www.pom.go.id/penjelasan-publik/[^"]+)"',t))): print('ID',p,u[40:])
-          t=g('https://food.fda.moph.go.th/consumer-alertnews/verification-results-2026-dec/'); i=t.find('<table'); print('## THRAW',re.sub(r'\s+',' ',t[i:i+5000]))
-          for u in ('https://food.fda.moph.go.th/consumer-alertnews/category/verification-results-2569','https://food.fda.moph.go.th/consumer-alertnews/category/verification-results-2568'):
-              t=g(u); L=[]
-              for x in re.findall(r'href="(https://food.fda.moph.go.th/consumer-alertnews/[^"]+)"',t):
-                  if 'category' not in x and x not in L: L.append(x)
-              print('## THY',u,L,re.findall(r'\?page=\d+',t))
-              for x in L[:14]:
-                  d=g(x); rows=re.findall(r'<tr[^>]*>(.*?)</tr>',d,re.S); print('THM',x,len(rows))
-                  for r in rows[1:4]: print('   R',[tx(q)[-260:] for q in re.findall(r'<td[^>]*>(.*?)</td>',r,re.S)])
+          import time
+          B='https://www.gov.il/en/api/NewsApi/Index?OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0'
+          for q in ('&skip=0&limit=50','&skip=50&limit=50','&limit=20&skip=20'):
+              time.sleep(20); t=g(B+q)
+              try: d=json.loads(t); print('ILQ',q,d.get('page_size'),[(r['DocPublishedDate'][:10],r['Title'][:60],r['NewsTypeDesc']) for r in d['results']][-3:],len(d['results']))
+              except Exception as e: print('ILQ',q,t[:100])
+          for p in range(1,4):
+              t=g('https://food.fda.moph.go.th/consumer-alertnews/category/announcement-of-food-verification-results?page=%d'%p)
+              L=[]
+              for u,x in re.findall(r'<a href="(https://food.fda.moph.go.th/consumer-alertnews/[^"]+)"[^>]*class="d-flex[^>]*>(.*?)</a>',t,re.S): L.append((u[46:],tx(x)[:120]))
+              print('## THP',p,len(L),L)
+              if p==1:
+                for u,_ in L[:12]:
+                  d=g('https://food.fda.moph.go.th/consumer-alertnews'+u if u.startswith('/') else 'https://food.fda.moph.go.th/consumer-alertnews/'+u.lstrip('/')); rows=re.findall(r'<tr[^>]*>(.*?)</tr>',d,re.S); print('THM',u,len(rows))
+                  for r in rows[1:]:
+                    q=[tx(z) for z in re.findall(r'<td[^>]*>(.*?)</td>',r,re.S)]
+                    print('   R',len(q),q[1] if len(q)>1 else '','|',(q[-3] if len(q)>3 else '')[:110],'|',(q[-2] if len(q)>3 else '')[:170])
+          t=g('https://food.fda.moph.go.th/consumer-alertnews/category/food-safety-news'); print('## THN',[(tx(x)[:110]) for u,x in re.findall(r'<a href="(https://food.fda.moph.go.th/[^"]+)"[^>]*class="d-flex[^>]*>(.*?)</a>',t,re.S)])
+          t=g('https://safetyalert.fda.moph.go.th/'); i=t.find('function getDangerProducts'); print('## THSA',re.sub(r'\s+',' ',t[i:i+1800]))
+          t=g('https://dftqc.gov.np/notice-details/1250/65413392'); i=t.find('notice-details/1250'); print('## NPD',re.sub(r'\s+',' ',t[max(0,t.find('२०८३-०९-०३')-500):][:3000]))
+          t=g('https://dftqc.gov.np/'); n=0
+          for m in re.finditer(r'<a[^>]*href="([^"]*notice-details[^"]*)"[^>]*>(.*?)</a>',t,re.S):
+              x=tx(m[2])
+              if re.search('फिर्ता|रिकल|[Rr]ecall|रोक|प्रतिवन्ध|प्रतिबन्ध|जनस्वास्थ्य|उपभोग नगर्न',x): print('NP',m[1],x); n+=1
+              if n==1: print('NPRAW',re.sub(r'\s+',' ',t[m.start()-600:m.end()+600])); n+=1
+          for p in range(1,5):
+              t=g('https://bdfa.gov.bn/news/page/%d/'%p)
+              for u,x,d in re.findall(r'entry-title[^>]*><a href="([^"]+)">(.*?)</a>.*?updated rich-snippet-hidden">(.{10})',t,re.S): print('BN',d,tx(x)[:140])
+          t=g('https://www.pom.go.id/penjelasan-publik'); i=t.find('penjelasan-publik/penarikan'); print('## ID',re.sub(r'\s+',' ',t[i-900:i+900])); print(re.findall(r'href="([^"]*page[^"]*)"',t)[:6])
+          for p in range(1,8):
+              t=g('https://www.pom.go.id/penjelasan-publik?page=%d'%p); print('IDL',p,sorted(set(re.findall(r'penjelasan-publik/([^"/?]+)"',t))))
+          t=g('https://hq.moh.gov.my/fsq/asean-rapid-alert-system-for-food-and-feed-arasff-'); print('## MY',tx(t)[-1800:])
           P
           python3 p.py
