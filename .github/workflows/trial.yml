@@ -1,0 +1,23 @@
+name: Country trial
+on:
+  push:
+    branches: [ south ]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'P'
+          import re,urllib.request,html
+          def g(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)','Accept':'*/*'}),timeout=60); return r.status,r.geturl(),r.read().decode('utf-8','ignore')
+              except Exception as e: return str(e)[:90],'',''
+          tx=lambda t:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub('<(script|style).*?</\\1>','',t,flags=re.S))))
+          for n,u in [('CO','https://app.invima.gov.co/alertas/alertas-alimentos-bebidas'),('CO2','https://www.invima.gov.co/alertas-sanitarias'),
+            ('CL','https://www.minsal.cl/wp-json/wp/v2/posts?search=alerta%20alimentaria&per_page=5&_fields=date,title,link,excerpt'),('CL2','https://www.minsal.cl/?s=alerta+alimentaria'),('CL3','https://www.achipia.gob.cl/'),('CL4','https://www.sernac.cl/portal/619/w3-propertyvalue-67170.html'),
+            ('BR','https://dados.anvisa.gov.br/dados/'),('BR2','https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/produtos-irregulares'),('BR3','https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026'),('BR4','https://www.gov.br/anvisa/pt-br/assuntos/alimentos'),
+            ('AR','https://www.argentina.gob.ar/anmat/alertas'),('AR2','https://www.argentina.gob.ar/anmat/regulados/alimentos/alertas'),('AR3','https://www.argentina.gob.ar/anmat/noticias'),('PE','https://www.digesa.minsa.gob.pe/alertas/'),('PE2','https://www.gob.pe/institucion/digesa/noticias'),('UY','https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias?search=alimentos'),('EC','https://www.controlsanitario.gob.ec/alertas-sanitarias/')]:
+              s,f,t=g(u); b=t[max(0,t.find('<main')):] ; print('###',n,s,len(t),f,'\n   ',(tx(b) if n!='CL' else t)[:900])
+              l=[a for a in dict.fromkeys(re.findall(r'href="([^"]+)"',b)) if re.search('alert|aliment|irregul|recolh|prohib|anmat-',a,re.I)]; print('    LINKS',len(l),l[:14])
+          P
