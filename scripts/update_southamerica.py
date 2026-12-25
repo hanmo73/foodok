@@ -21,19 +21,24 @@ def get(u, tries=3):
 
 tx = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
 
-FOOD = [('f[oó]rmula infantil|f[oó]rmulas infantis|byheart|alfamino', 'Infant formula'), ('aceite de oliva|azeite', 'Olive oil'), ('aceite|[oó]leo', 'Vegetable oil'), ('queso|queijo', 'Cheese'), ('leche|leite|l[aá]cteo', 'Milk product'), ('sal\\b', 'Salt'), ('chocolate|cacao|cacau', 'Chocolate'), ('caf[eé]', 'Coffee'), ('t[eé] |ch[aá]s?\\b|infusi|arom[aá]ticas', 'Tea and infusions'), ('miel|\\bmel\\b', 'Honey'),
- ('agua|[aá]gua', 'Drinking water'), ('bebida|jugo|suco|n[eé]ctar|energizante|refresco', 'Beverage'), ('vino|vinho|cerveza|cerveja|licor|whisky|aguardiente|ron\\b|alcoh[oó]lic', 'Alcoholic drink'), ('at[uú]n|atum|sardin|pescado|pescad|peixe|camar|mejill|marisc', 'Fish and seafood'), ('carne|salch|embutid|jam[oó]n|chorizo|pollo|frango|lingui', 'Meat product'), ('harina|farinha|pan\\b|p[aã]o|galleta|biscoito|pasta\\b|macarr|cereal|avena|aveia|arroz', 'Cereal and bakery product'),
- ('dulce|golosina|gomit|gomas|caramelo|doce|glitter|helado|sorvete', 'Sweets'), ('sopa|salsa|molho|condiment|pimienta|pimenta|aj[ií]\\b|especia|vinagre|tempero', 'Sauce, soup or seasoning'), ('man[ií]|nuez|nueces|castanha|amendoim|almendra|ch[ií]a|linaza|semilla', 'Nuts and seeds'), ('fruta|vegetal|verdura|legumbre|conserva|palmito|a[cç]a[ií]', 'Fruit or vegetable product'),
- ('suplement|prote[ií]n|whey|creatin|col[aá]geno|c[aá]psula|gotas|vitamin|fibra|probi[oó]tic|adelgaz|emagrec|potenciador|sexual|detox|quema|multifort|polvo', 'Food supplement')]
-RISK = [('falsific|fraud|fals[oa]|ap[oó]crif', 'Fraudulent or counterfeit product'), ('listeri', 'Listeria monocytogenes'), ('salmonel', 'Salmonella'), ('botul', 'Clostridium botulinum'), ('cereul', 'Cereulide toxin'), ('microbiol|bacteri|contamina', 'Contamination'), ('al[eé]rgen|gluten|alerg[eê]n', 'Undeclared allergen'), ('vidrio|vidro|met[aá]l|pl[aá]stico|corpo estranho|cuerpo extra', 'Foreign matter'),
+FOOD = [('f[oó]rmulas? infantil|f[oó]rmulas infantis|byheart|alfamino', 'Infant formula'), ('aceite de oliva|azeite', 'Olive oil'), ('aceite|[oó]leo', 'Vegetable oil'), ('queso|queijo', 'Cheese'), ('leche|leite|l[aá]cteo|yogur|iogurte', 'Milk product'), ('sal\\b', 'Salt'), ('chocolate|cacao|cacau', 'Chocolate'), ('caf[eé]', 'Coffee'), ('t[eé]\\b|ch[aá]s?\\b|infusi|arom[aá]ticas', 'Tea and infusions'), ('miel|\\bmel\\b', 'Honey'),
+ ('bebida|jugo|suco|n[eé]ctar|energizante|refresco', 'Beverage'), ('agua\\b|[aá]gua\\b', 'Drinking water'), ('vino|vinho|cerveza|cerveja|licor|whisky|aguardiente|ron\\b|alcoh[oó]lic', 'Alcoholic drink'), ('at[uú]n|atum|sardin|pescado|pescad|peixe|camar|mejill|marisc', 'Fish and seafood'), ('carne|salch|embutid|jam[oó]n|chorizo|pollo|frango|lingui', 'Meat product'), ('harina|farinha|pan\\b|p[aã]o|galleta|biscoito|pasta\\b|macarr|cereal|avena|aveia|arroz', 'Cereal and bakery product'),
+ ('dulce|golosina|gomit|gomas|caramelo|doce|glitter|helado|sorvete', 'Sweets'), ('sopa|salsa|molho|condiment|pimienta|pimenta|aj[ií]\\b|especias?\\b|vinagre|tempero', 'Sauce, soup or seasoning'), ('man[ií]|nuez|nueces|castanha|amendoim|almendra|ch[ií]a|linaza|semilla', 'Nuts and seeds'), ('fruta|vegetal|verdura|legumbre|conserva|palmito|a[cç]a[ií]', 'Fruit or vegetable product'),
+ ('suplement|prote[ií]n|whey|creatin|col[aá]geno|c[aá]psula|gotas|vitamin|fibra|probi[oó]tic|adelgaz|emagrec|potenciador|sexual|detox|quema|multifort|polvo|vita|jarabe|gin[ck]|clorofila|batido|comprimid|prosta|pulmon|lipo|omega|extracto', 'Food supplement')]
+RISK = [('falsific|fraud|fals[oa]|ap[oó]crif', 'Fraudulent or counterfeit product'), ('listeri', 'Listeria monocytogenes'), ('salmonel', 'Salmonella'), ('botul', 'Clostridium botulinum'), ('cereul', 'Cereulide toxin'), ('microbiol|bacteri|contamina', 'Contamination'), ('al[eé]rgen|contiene gluten|alerg[eê]n', 'Undeclared allergen'), ('vidrio|vidro|met[aá]l|pl[aá]stico|corpo estranho|cuerpo extra', 'Foreign matter'),
  ('sin registro|sem registro|registros? sanitarios? vencid|irregular|no autorizad|n[aã]o autorizad|clandestin|incumplim|uso indebido|publicidad', 'Not registered or not authorised'), ('retiro|recolh|recall', 'Recall'), ('proh[ií]b|pro[ií]be|proibi|suspen|apreens', 'Sale prohibited'), ('advierte|alerta|informaci', 'Alert')]
+
+
+def tidy(t):
+    # INVIMA prints some titles in capitals
+    return t[0].upper() + t[1:].lower() if t and sum(c.isupper() for c in t) > .7 * max(1, sum(c.isalpha() for c in t)) else t
 
 
 def rec(src, country, d, title, url, extra=''):
     low = (title + ' ').lower()
-    f = next((e for rx, e in FOOD if re.search(rx, low)), 'Food product')
+    f = next((e for rx, e in FOOD if re.search(r'\b(?:%s)' % rx, low)), 'Food product')
     r = next((e for rx, e in RISK if re.search(rx, low)), '') or next((e for rx, e in RISK if re.search(rx, extra.lower())), 'Alert')
-    return {'d': d, 's': '%s: %s' % (f, r), 't': r, 'k': f, 'es': title.strip(' .-'), 'a': src, 'c': country, 'u': url}
+    return {'d': d, 's': '%s: %s' % (f, r), 't': r, 'k': f, 'es': tidy(title.strip(' .-•')), 'a': src, 'c': country, 'u': url}
 
 
 def colombia():
@@ -50,17 +55,21 @@ def colombia():
 
 def argentina():
     out = []
-    for path in ('/anmat/alertas/alimentos/noticias', '/anmat/alertas/alimentos', '/anmat/alertas/alimentos/retiros'):
-        for n in range(0, 6):
+    for path in ('/anmat/alertas/alimentos', '/anmat/alertas/alimentos/retiros', '/anmat/alertas/alimentos/noticias'):
+        for n in range(0, 25):
             try: t = get('https://www.argentina.gob.ar%s%s' % (path, '?page=%d' % n if n else ''))
             except urllib.error.HTTPError as e: print('argentina', path, e); break
             c = re.findall(r'<a href="(/noticias/[^"]+)"[^>]*>(.*?)</a>', t, re.S); new = 0
             for u, b in c:
                 m, h = re.search(r"datetime='?\"?(20\d\d-\d\d-\d\d)", b), re.search(r'<h\d[^>]*>(.*?)</h\d>', b, re.S)
                 if not m or not h or 'solicitudes de datos' in b: continue
+                low = tx(h[1]).lower()
+                if re.search(r'medicament|m[eé]dic|cosm[eé]tic|mercosur|c[oó]digo alimentario|dom[ie]sanit|limpieza', low): continue
+                # the last list is the general ANMAT news: keep only bans, recalls and warnings about a food
+                if path.endswith('noticias') and not (re.search(r'proh[ií]b|retiro|advierte|alerta', low) and any(re.search(r'\b(?:%s)' % rx, low) for rx, _ in FOOD)): new += 1; continue
                 url = 'https://www.argentina.gob.ar' + u
                 if url not in {x['u'] for x in out}: out.append(rec('Argentina ANMAT', 'Argentina', m[1], tx(h[1]), url)); new += 1
-            if not new or out[-1]['d'] < SINCE: break
+            if not new or (c and max(re.findall(r'datetime=.(20\d\d-\d\d-\d\d)', t) or ['']) < SINCE): break
     return out
 
 
