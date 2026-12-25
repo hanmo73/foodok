@@ -2,26 +2,15 @@ name: Country trial
 on:
   push:
     branches: [ nz-ie ]
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_nz_ie.py newzealand && python3 scripts/update_nz_ie.py newzealand
+      - run: python3 scripts/update_nz_ie.py ireland && python3 scripts/update_nz_ie.py ireland
       - run: |
-          python3 - <<'P'
-          import re,urllib.request,html
-          def g(u):
-              try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'}),timeout=60).read().decode('utf-8','ignore')
-              except Exception as e: return 'ERR '+str(e)
-          tx=lambda t:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub('<(script|style).*?</\\1>','',t,flags=re.S))))
-          B='https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products'
-          t=g(B); print('H2',re.findall(r'<h2>([^<]*)</h2>',t)); L=re.findall(r'<li><a href="([^"]*recalled-food-products/[^"]+)"',t); print('N',len(L),len(set(L)))
-          for u in (L[0],L[40]):
-              p=g(u); i=p.find('<h1'); print('NZ',u,'\n',tx(p[i:])[:1300]); print('RAW',re.sub(r'\s+',' ',p[i:i+2500]))
-          t=g('https://www.fsai.ie/news-and-alerts/food-alerts'); print('IE',re.findall(r'href="([^"]*(?:page|year)[^"]*)"',t)[:20], len(set(re.findall(r'href="(/news-and-alerts/food-alerts/[^"]+)"',t))))
-          for m in re.findall(r'<(?:select|form|input|button)[^>]*>',t)[:30]: print('F',m[:200])
-          u=re.findall(r'href="(/news-and-alerts/food-alerts/[^"]+)"',t)
-          print(u[:40])
-          p=g('https://www.fsai.ie'+html.unescape(u[0])); i=p.find('<h1'); print('IEP',tx(p[i:])[:1500]); print('RAW',re.sub(r'\s+',' ',p[i-300:i+2200]))
-          for y in ('https://www.fsai.ie/news-and-alerts/food-alerts?page=2','https://www.fsai.ie/news-and-alerts/allergen-alerts','https://www.fsai.ie/sitemap.xml','https://www.fsai.ie/rss/food-alerts'):
-              p=g(y); print(y,len(p),len(set(re.findall(r'/news-and-alerts/(?:food|allergen)[a-z-]*/[^"<]+',p))),p[:100] if p[:3]=='ERR' else list(dict.fromkeys(re.findall(r'/news-and-alerts/(?:food|allergen)[a-z-]*/[^"<]+',p)))[:3])
-          P
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add *.json; git commit -m "trial output [skip ci]"; git push
