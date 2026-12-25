@@ -35,6 +35,7 @@ SOURCES = {
     "eu": ("EU RASFF", "the EU"),
     "korea": ("South Korea MFDS", "South Korea"),
     "japan": ("Japan MHLW", "Japan"),
+    "taiwan": ("Taiwan TFDA", "Taiwan"),
 }
 
 COUNTRY_FIX = {
@@ -128,8 +129,9 @@ def build_records():
         recs.append(dict(src="korea", date=r["d"], text=r["s"], cat=r["f"],
                          origins=[norm_country(r["o"])], hazards=list(r["g"]),
                          product=parse_product(r["s"])))
-    for r in load("japan.json"):
-        recs.append(dict(src="japan", date=r["d"], text=r["s"], cat=r["f"],
+    for src in ("japan", "taiwan"):
+      for r in load(src + ".json"):
+        recs.append(dict(src=src, date=r["d"], text=r["s"], cat=r["f"],
                          origins=[norm_country(r["o"])], hazards=list(r["g"]),
                          product=parse_product(r["s"])))
     for r in recs:
@@ -199,7 +201,7 @@ def page(title, desc, path, crumbs, body):
 <p class="crumbs">{crumb_html}</p>
 {body}
 </main>
-<footer><div>foodok compiles public border notices from China customs (GACC), the EU RASFF portal, South Korea MFDS and Japan MHLW. It is not an official source. Check the original notice before you make a trade decision.</div></footer>
+<footer><div>foodok compiles public border notices from China customs (GACC), the EU RASFF portal, South Korea MFDS, Japan MHLW and Taiwan TFDA. It is not an official source. Check the original notice before you make a trade decision.</div></footer>
 </body>
 </html>
 """
@@ -281,7 +283,7 @@ class Site:
         for r in rs:
             by[r["src"]].append(r)
         rows = ""
-        for key in ("china", "eu", "korea", "japan"):
+        for key in ("china", "eu", "korea", "japan", "taiwan"):
             if key not in by:
                 continue
             ds = sorted(r["date"] for r in by[key])
@@ -330,6 +332,8 @@ class Site:
             parts.append(f"{n(by['korea'])} from South Korea MFDS")
         if by.get("japan"):
             parts.append(f"{n(by['japan'])} from Japan MHLW")
+        if by.get("taiwan"):
+            parts.append(f"{n(by['taiwan'])} from Taiwan TFDA")
         s = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
         hz = Counter(h for r in rs for h in r["hazards_named"])
         top = ""
@@ -370,12 +374,12 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         sections += self.count_table(
-            "Products named most often (China, Korea and Japan notices)", prods, sum(prods.values()) or 1, "Product",
+            "Products named most often (China, Korea, Japan and Taiwan notices)", prods, sum(prods.values()) or 1, "Product",
             linker=lambda p: self.u_product(prod_link[p]) if prod_link.get(p) in self.products else None, limit=8)
         title = f"{o} food exports: border rejections and alerts | foodok"
         s, _ = self.facts(rs)
         desc = (f"{n(len(rs))} public food safety notices for {o}-origin products from China customs, "
-                f"the EU, South Korea and Japan, by food type and reason.")
+                f"the EU, South Korea, Japan and Taiwan, by food type and reason.")
         intro = (f"foodok holds {{n}} public notices about {escape(o)}-origin food products: {{s}}."
                  "{top}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (o, None)],
@@ -393,7 +397,7 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         title = f"{c}: border rejections and food safety alerts | foodok"
-        desc = (f"{n(len(rs))} public notices on {c.lower()} from China customs, the EU, South Korea and Japan: "
+        desc = (f"{n(len(rs))} public notices on {c.lower()} from China customs, the EU, South Korea, Japan and Taiwan: "
                 "top origins, reasons and the latest cases.")
         intro = (f"foodok holds {{n}} public notices in the category {escape(c.lower())}: {{s}}.{{top}}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (c, None)],
@@ -408,7 +412,7 @@ class Site:
             "Food types affected", Counter(r["cat"] for r in rs), len(rs), "Food category",
             linker=lambda c: self.u_cat(c))
         title = f"{h}: why food shipments get rejected | foodok"
-        desc = (f"{n(len(rs))} notices from China, the EU, South Korea and Japan where the reason was "
+        desc = (f"{n(len(rs))} notices from China, the EU, South Korea, Japan and Taiwan where the reason was "
                 f"{h.lower()}: origins, food types and recent cases.")
         intro = (f"foodok holds {{n}} public notices where the stated reason was {escape(h.lower())}: {{s}}.")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (h, None)],
@@ -427,7 +431,7 @@ class Site:
         sections += "<h2>Related pages</h2>" + link_list(rel)
         title = f"{o} {c.lower()}: rejections and alerts | foodok"
         desc = (f"{n(len(rs))} public notices on {o}-origin {c.lower()} from China customs, the EU, "
-                "South Korea and Japan, with reasons and recent cases.")
+                "South Korea, Japan and Taiwan, with reasons and recent cases.")
         intro = (f"foodok holds {{n}} public notices on {escape(c.lower())} from {escape(o)}: {{s}}.{{top}}")
         self.finish(title, desc, path,
                     [("foodok", "/"), ("Explore", "/explore/"), (o, self.u_origin(o)), (c, None)],
@@ -442,7 +446,7 @@ class Site:
             Counter(h for r in rs for h in r["hazards_named"]), len(rs), "Reason",
             linker=lambda h: self.u_hazard(h) if h in self.hazards else None)
         title = f"{name}: border rejections and food safety alerts | foodok"
-        desc = (f"{n(len(rs))} public notices on {name.lower()} from China customs, the EU, South Korea and Japan: "
+        desc = (f"{n(len(rs))} public notices on {name.lower()} from China customs, the EU, South Korea, Japan and Taiwan: "
                 "which origins, which reasons, and the latest cases.")
         intro = (f"foodok holds {{n}} public notices that mention {escape(name.lower())}: {{s}}.{{top}}")
         self.finish(title, desc, path, [("foodok", "/"), ("Explore", "/explore/"), (name, None)],
@@ -455,7 +459,7 @@ class Site:
 
         body = ["<h1>Explore food safety notices</h1>",
                 "<p class=\"lede\">Browse public rejection and alert notices from China customs, the EU "
-                "RASFF system, South Korea MFDS and Japan MHLW by origin country, food type, reason and product.</p>"]
+                "RASFF system, South Korea MFDS, Japan MHLW and Taiwan TFDA by origin country, food type, reason and product.</p>"]
         body.append("<h2>Origin countries</h2>" + link_list(
             top_items(self.origins, self.u_origin)))
         body.append("<h2>Food categories</h2>" + link_list(
@@ -467,13 +471,13 @@ class Site:
         body.append("<h2>Products</h2>" + link_list(topics))
         prods = [(f"{nm} ({n(len(v))})", self.u_product(sl))
                  for sl, (nm, v) in sorted(self.products.items(), key=lambda kv: -len(kv[1][1]))]
-        body.append("<h2>More products named in China, Korea and Japan notices</h2>" + link_list(prods))
+        body.append("<h2>More products named in China, Korea, Japan and Taiwan notices</h2>" + link_list(prods))
         combos = [(f"{o}: {c.lower()} ({n(len(v))})", self.u_combo(o, c))
                   for (o, c), v in sorted(self.combos.items(), key=lambda kv: -len(kv[1]))]
         body.append("<h2>Origin and food type</h2>" + link_list(combos))
         write("explore/index.html", page(
             "Explore food safety rejections by country, food type and reason | foodok",
-            "Browse public food rejection and alert notices from China, the EU, South Korea and Japan by origin, "
+            "Browse public food rejection and alert notices from China, the EU, South Korea, Japan and Taiwan by origin, "
             "food type, reason and product.", "/explore/",
             [("foodok", "/"), ("Explore", None)], "\n".join(body)))
 
