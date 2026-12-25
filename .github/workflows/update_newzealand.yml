@@ -1,0 +1,20 @@
+name: Update New Zealand data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * *"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read new New Zealand recalls
+        run: python3 scripts/update_nz_ie.py newzealand
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add newzealand.json
+          git diff --cached --quiet || (git commit -m "Update New Zealand data" && git pull --rebase && git push)
