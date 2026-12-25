@@ -1,0 +1,20 @@
+name: Update South America data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "12 4 * * *"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read new South America alerts
+        run: python3 scripts/update_southamerica.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add southamerica.json
+          git diff --cached --quiet || (git commit -m "Update South America data" && git pull --rebase && git push)
