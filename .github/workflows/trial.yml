@@ -2,25 +2,14 @@ name: Country trial
 on:
   push:
     branches: [ south ]
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_southamerica.py --debug
       - run: |
-          python3 - <<'P'
-          import re,urllib.request,html
-          def g(u):
-              try:
-                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)','Accept':'*/*'}),timeout=60); return r.status,r.geturl(),r.read().decode('utf-8','ignore')
-              except Exception as e: return str(e)[:90],'',''
-          tx=lambda t:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub('<(script|style).*?</\\1>','',t,flags=re.S))))
-          for q in ('?direccion=da&tipo=alerta','?direccion=da&tipo=alerta&page=2','/page/2?direccion=da&tipo=alerta'):
-              s,f,t=g('https://www.invima.gov.co/alertas-sanitarias'+q); u=re.findall(r'inv-lst-tarjeta-titulo[^>]*>\s*<a href="([^"]+)"',t); print('CO',q,s,len(u),u[:2],re.findall(r'(?:href|data-url)="([^"]*page[^"]*)"',t)[:8]); 
-              if q.startswith('?d') and 'page' not in q:
-                  d=re.findall(r'inv-lst-tarjeta-titulo[^>]*>(.*?)</h2>.*?inv-lst-fecha">(.*?)</span>\s*<a',t,re.S); print([(tx(x)[:120],tx(y)) for x,y in d])
-          s,f,t=g('https://www.argentina.gob.ar/anmat/alertas/alimentos'); i=t.find('Ver todo'); print('AR',t[i-500:i+900])
-          for u in ['https://www.gov.br/anvisa/pt-br/@@search?SearchableText=recolhimento+alimento&sort_on=Date','https://www.gov.br/anvisa/pt-br/@@search?SearchableText=Anvisa%20recolhimento%20alimentos&sort_on=effective&sort_order=reverse&portal_type:list=News%20Item&portal_type:list=collective.nitf.content']:
-              s,f,t=g(u); i=t.find('searchResults'); print('BR',s,len(t),re.sub(r'\s+',' ',t[i:i+2500])); print(list(dict.fromkeys(re.findall(r'href="([^"]*noticias-anvisa/202[56]/[^"]+)"',t)))[:30])
-          s,f,t=g('https://www.minsal.cl/?s=alerta+alimentaria'); i=t.find('Has buscado',20000); L=re.findall(r'<h\d[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',t,re.S); print('CL',[(a,tx(b)) for a,b in L][:14]); print(re.findall(r'<time[^>]*>.*?</time>|post-date[^<]*<[^<]*',t,re.S)[:5])
-          s,f,t=g('https://www.minsal.cl/search/alerta+alimentaria/feed/rss2/'); print('CLF',t[:1100])
-          P
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add southamerica.json; git commit -m "trial output [skip ci]"; git push
