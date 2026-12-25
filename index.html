@@ -280,6 +280,8 @@ footer p{margin:0 0 10px}
         <li class="live"><a href="https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products" target="_blank" rel="noopener"><span>New Zealand (Food Safety, MPI)</span><span class="code">MPI · ALERTS</span></a></li>
         <li class="live"><a href="https://www.fsai.ie/" target="_blank" rel="noopener"><span>Ireland (Food Safety Authority)</span><span class="code">FSAI · ALERTS</span></a></li>
         <li class="live"><a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener"><span>France (RappelConso)</span><span class="code">FRANCE · LIVE</span></a></li>
+        <li class="live"><a href="https://www.invima.gov.co/alertas-sanitarias" target="_blank" rel="noopener"><span>Colombia (INVIMA)</span><span class="code">INVIMA · ALERTS</span></a></li>
+        <li class="live"><a href="https://www.argentina.gob.ar/senasa" target="_blank" rel="noopener"><span>Argentina (SENASA)</span><span class="code">SENASA · ALERTS</span></a></li>
         <li class="live"><a href="https://inspection.canada.ca/en" target="_blank" rel="noopener"><span>Canada (Food Inspection Agency)</span><span class="code">CFIA · LIVE</span></a></li>
         <li class="live"><a href="https://www.sfa.gov.sg/" target="_blank" rel="noopener"><span>Singapore (Food Agency)</span><span class="code">SFA · ALERTS</span></a></li>
         <li><a href="https://en.fda.moph.go.th/" target="_blank" rel="noopener"><span>Thailand (Food and Drug Administration)</span><span class="code">FDA Thai</span></a></li>
@@ -317,7 +319,7 @@ footer p{margin:0 0 10px}
     <div class="cols">
       <div>
         <h4>About the data</h4>
-        <p>Live alerts come directly from official government sources: the U.S. FDA (openFDA), UK Food Standards Agency, Canada CFIA, EU RASFF and the Hong Kong Centre for Food Safety. A 12-month archive of RASFF notifications is searchable in the Europe RASFF tab. The Korea MFDS tab lists refused imports published by Korea’s Ministry of Food and Drug Safety. The Japan MHLW tab lists import violations published by Japan’s Ministry of Health, Labour and Welfare, translated by Food OK. The Taiwan TFDA tab lists foods that failed border inspection, translated by Food OK. The Australia, New Zealand, Ireland and France tabs list food recalls. China GACC data comes from the monthly lists of foods refused entry published by China Customs, translated by Food OK. Other agencies are linked to their official portals while direct feeds are being connected. Dates shown are the agency’s report dates.</p>
+        <p>Live alerts come directly from official government sources: the U.S. FDA (openFDA), UK Food Standards Agency, Canada CFIA, EU RASFF and the Hong Kong Centre for Food Safety. A 12-month archive of RASFF notifications is searchable in the Europe RASFF tab. The Korea MFDS tab lists refused imports published by Korea’s Ministry of Food and Drug Safety. The Japan MHLW tab lists import violations published by Japan’s Ministry of Health, Labour and Welfare, translated by Food OK. The Taiwan TFDA tab lists foods that failed border inspection, translated by Food OK. The Australia, New Zealand, Ireland and France tabs list food recalls. The South America tab lists food alerts from Colombia’s INVIMA and Argentina’s ANMAT and SENASA, with headlines summarised in English by Food OK. China GACC data comes from the monthly lists of foods refused entry published by China Customs, translated by Food OK. Other agencies are linked to their official portals while direct feeds are being connected. Dates shown are the agency’s report dates.</p>
       </div>
       <div>
         <h4>Notice</h4>
@@ -419,7 +421,7 @@ footer p{margin:0 0 10px}
   /* wire */
   var TITLES = {
     world:"Live Global Food Safety Wire", fda:"U.S. FDA Enforcement Reports", chem:"Pesticides & Heavy Metals",
-    gacc:"China GACC", rasff:"Europe RASFF · 12-month archive", kr:"Korea MFDS · import refusals", jp:"Japan MHLW · import violations", sg:"Singapore SFA · food alerts and recalls", tw:"Taiwan TFDA · border rejections", au:"Australia FSANZ · food recalls", nz:"New Zealand MPI · food recalls", ie:"Ireland FSAI · food and allergen alerts", fr:"France · food recalls", ca:"Canada CFIA · food recalls", uk:"UK FSA · food alerts and recalls", asean:"ASEAN & Asia", sa:"South America"
+    gacc:"China GACC", rasff:"Europe RASFF · 12-month archive", kr:"Korea MFDS · import refusals", jp:"Japan MHLW · import violations", sg:"Singapore SFA · food alerts and recalls", tw:"Taiwan TFDA · border rejections", au:"Australia FSANZ · food recalls", nz:"New Zealand MPI · food recalls", ie:"Ireland FSAI · food and allergen alerts", fr:"France · food recalls", ca:"Canada CFIA · food recalls", uk:"UK FSA · food alerts and recalls", asean:"ASEAN & Asia", sa:"South America · Colombia and Argentina food alerts"
   };
   function cardHTML(r){
     var cls = r.classification||"";
@@ -434,7 +436,6 @@ footer p{margin:0 0 10px}
   function skeleton(){ var s=""; for(var i=0;i<6;i++) s+='<div class="skel"></div>'; $("grid").innerHTML=s; }
 
   var PENDING = {
-    sa:{ name:"South America", url:"https://www.fda.gov/", note:"South American agency feeds are planned. Until then, US FDA alerts involving imports are available in World Wire." }
   };
 
   function usingApi(){ return !!API_BASE && !apiDown && ["world","chem","asean","fda"].indexOf(state.tab)>-1; }
@@ -608,6 +609,19 @@ footer p{margin:0 0 10px}
           (x.u?'<div class="foot"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">Official notice</a></div>':'')+
         '</article>';
       } };
+  DS.sa = { file:"/southamerica.json", badge:"OFFICIAL ALERTS · SOUTH AMERICA", name:"South America",
+      line:"Food alerts from Colombia INVIMA and Argentina ANMAT / SENASA, ",
+      extra:" English headlines are short summaries by Food OK; the original Spanish title is shown below. Argentina moved food control from ANMAT to SENASA in August 2026.",
+      range:function(a){ return fmtISO(a[a.length-1].d)+" to "+fmtISO(a[0].d); },
+      map:function(r){ return { s:r.s, d:r.d, o:[], n:r.a, f:r.k, g:[r.t], h:[], t:r.t, kr:r.es, mf:r.c, u:r.u }; },
+      card:function(x){
+        return '<article class="card">'+
+          '<div class="meta">'+esc(x.n)+' · <b>Food alert</b> · '+esc(fmtISO(x.d))+'</div>'+
+          '<h3>'+esc(x.s)+'</h3>'+
+          '<p lang="es">'+esc(clip(x.kr,220))+'</p>'+
+          (x.u?'<div class="foot"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">Official notice</a></div>':'')+
+        '</article>';
+      } };
   DS.sg = { file:"/singapore.json", badge:"OFFICIAL ALERTS · SINGAPORE SFA", name:"Singapore SFA",
   line:"Singapore Food Agency food alerts and recalls, ",
   extra:" Official recall and enforcement notices. The feed does not state the origin country.",
@@ -723,7 +737,7 @@ footer p{margin:0 0 10px}
     var el = $("cnhint"); if(!el) return;
     el.hidden = true;
     if(!state.q || state.tab!=="world") return;
-    var q = state.q, tabs = ["gacc","rasff","kr","jp","tw","sg","au","nz","uk","ie","ca","fr"];
+    var q = state.q, tabs = ["gacc","rasff","kr","jp","tw","sg","au","nz","uk","ie","ca","fr","sa"];
     Promise.all(tabs.map(function(t){
       return dsLoad(t).then(function(all){ return all.filter(function(x){ return dsWords(x,q); }).length; }).catch(function(){ return 0; });
     })).then(function(c){
@@ -810,7 +824,7 @@ footer p{margin:0 0 10px}
   ];
   var PLAN_ROWS = [
     { name:"ASEAN · Thailand FDA, Malaysia MOH", how:"Official agency portals" },
-    { name:"South America", how:"Regional agencies" }
+    { name:"Brazil · Anvisa, Chile and Peru", how:"Official agency portals" }
   ];
   function covRow(name, how, tagCls, tagTxt){
     return '<div class="covrow"><div class="n">'+esc(name)+'</div><div class="m">'+esc(how)+'</div><div><span class="tag '+tagCls+'">'+esc(tagTxt)+'</span></div></div>';
@@ -823,7 +837,9 @@ footer p{margin:0 0 10px}
       covRow("Australia · Food Standards Australia New Zealand (FSANZ)", "Food recall alerts", "live", "DAILY")+
       covRow("New Zealand · Ministry for Primary Industries (MPI)", "Food recalls", "live", "DAILY")+
       covRow("Ireland · Food Safety Authority of Ireland (FSAI)", "Food and allergen alerts", "live", "DAILY")+
-      covRow("France · RappelConso", "Food recalls from the government open data service", "live", "DAILY");
+      covRow("France · RappelConso", "Food recalls from the government open data service", "live", "DAILY")+
+      covRow("Colombia · INVIMA", "Food and drink alerts", "live", "DAILY")+
+      covRow("Argentina · SENASA (ANMAT until August 2026)", "Food bans, recalls and warnings", "live", "DAILY");
   }
   function sgRow(){ return covRow("Singapore · Food Agency (SFA)", "Food alerts and recalls", "live", "ALERTS"); }
   function loadCoverage(){
