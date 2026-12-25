@@ -18,24 +18,15 @@ jobs:
           tx=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<(script|style).*?</\1>|<[^>]+>',' ',s,flags=re.S))).strip()
           def raw(n,u,key,a=600,b=1800):
               t=g(u); i=t.find(key); print('##',n,u,len(t),i); print(re.sub(r'\s+',' ',t[max(0,i-a):i+b]) if i>=0 else tx(t)[:600]); return t
-          raw('SA-LIST','https://www.sfda.gov.sa/en/warnings','/en/warnings/19788',1500,900)
-          t=g('https://www.sfda.gov.sa/en/warnings/19788'); i=t.find('Warning Date'); print('## SA-DET',tx(t)[3000:5500])
-          for p in range(0,3):
-              t=g('https://www.sfda.gov.sa/en/warnings?page=%d&tags=1'%p); print('## SA p',p,re.findall(r'20\d\d-\d\d-\d\d',t)[:20], len(re.findall('/en/warnings/\\d+',t)))
-          raw('TH-LIST','https://food.fda.moph.go.th/consumer-alertnews/category/announcement-of-food-verification-results','verification-results-2026-dec',900,900)
-          t=g('https://food.fda.moph.go.th/consumer-alertnews/verification-results-2026-dec/'); print('## TH-DET',len(t)); x=tx(t); i=x.find('ตรวจพิสูจน์อาหาร ประจำเดือน'); print(x[i:i+2500]); print(re.findall(r'(?:href|src)="([^"]+\.(?:pdf|xlsx?|jpg|png|docx?))"',t)[:25])
-          t=g('https://food.fda.moph.go.th/consumer-alertnews/category/serial-number-was-withdrawn'); print('## TH-WD',tx(t)[-2500:]); print(re.findall(r'href="([^"]*consumer-alertnews/[^"]+)"',t)[-15:])
-          raw('TH-SA','https://safetyalert.fda.moph.go.th/','อาหาร',400,1500)
-          raw('IL','https://www.gov.il/en/api/NewsApi/Index?limit=5&skip=0&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0','"results"',0,300)
-          n=0
-          for k in range(0,300,50):
-              t=g('https://www.gov.il/en/api/NewsApi/Index?limit=50&skip=%d&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0'%k)
-              try: d=json.loads(t)
-              except Exception as e: print('IL bad',t[:200]); break
-              if k==0: print('ILKEYS',list(d),{a:str(b)[:80] for a,b in d['results'][0].items()})
-              for r in d['results']:
-                  s=json.dumps(r)
-                  if re.search('recall|food|listeria|salmonel|return',(str(r.get('Title'))).lower()): print('IL',str(r.get('PublishDate') or r.get('DocPublishedDate'))[:10],r.get('Title'),r.get('UrlName'))
+          raw('IL','https://www.gov.il/en/api/NewsApi/Index?limit=50&skip=0&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0','page_size',50,300)
+          seen=0
+          for k in range(0,400,10):
+              t=g('https://www.gov.il/en/api/NewsApi/Index?limit=10&skip=%d&OfficeId=104cb0f4-d65a-4692-b590-94af928c19c0'%k)
+              try: d=json.loads(t); rs=d['results']
+              except Exception as e: print('IL bad',k,t[:300]); break
+              if k in(0,10): print('ILP',d.get('total'),d.get('pages'),d.get('page_size'),d.get('start_index'))
+              for r in rs: print('IL',r['DocPublishedDate'][:10],r['Title'][:150],r['UrlName'],r['NewsTypeDesc'])
+              if not rs or rs[-1]['DocPublishedDate']<'2025-01-01': break
           t=g('https://www.pafn.gov.kw/'); print('## KW',len(t))
           for u,x in re.findall(r'<a[^>]*href="([^"]*NewsID=\d+)"[^>]*>(.*?)</a>',t,re.S):
               x=tx(x)
@@ -51,5 +42,14 @@ jobs:
           for p in range(1,6):
               t=g('https://www.pom.go.id/penjelasan-publik?page=%d'%p)
               for u in sorted(set(re.findall(r'href="(https://www.pom.go.id/penjelasan-publik/[^"]+)"',t))): print('ID',p,u[40:])
+          t=g('https://food.fda.moph.go.th/consumer-alertnews/verification-results-2026-dec/'); i=t.find('<table'); print('## THRAW',re.sub(r'\s+',' ',t[i:i+5000]))
+          for u in ('https://food.fda.moph.go.th/consumer-alertnews/category/verification-results-2569','https://food.fda.moph.go.th/consumer-alertnews/category/verification-results-2568'):
+              t=g(u); L=[]
+              for x in re.findall(r'href="(https://food.fda.moph.go.th/consumer-alertnews/[^"]+)"',t):
+                  if 'category' not in x and x not in L: L.append(x)
+              print('## THY',u,L,re.findall(r'\?page=\d+',t))
+              for x in L[:14]:
+                  d=g(x); rows=re.findall(r'<tr[^>]*>(.*?)</tr>',d,re.S); print('THM',x,len(rows))
+                  for r in rows[1:4]: print('   R',[tx(q)[-260:] for q in re.findall(r'<td[^>]*>(.*?)</td>',r,re.S)])
           P
           python3 p.py
