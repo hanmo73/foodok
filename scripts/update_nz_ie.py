@@ -5,8 +5,8 @@ import html, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime
 
 SINCE = '%d-01-01' % (date.today().year - 1)
-KIND = [('damaged glass|cause injury', 'Packaging or quality fault'), ('food safety controls|control', 'Food safety controls'), ('allergen|undeclared|incorrectly declared|not declared|not mentioned|gluten|hazelnut|peanut', 'Undeclared allergen'), ('listeria|salmonella|coli|microb|mould|mold|bacter|virus|hepatitis|botul|cereulide|norovirus|yeast|cronobacter|bacillus|cereus|under-?cooked|under-?process|stec', 'Microbial contamination'),
- ('foreign|glass|metal|plastic|rubber|wood|stone|insect|beetle|larva|wire', 'Foreign matter'), ('toxin|histamine|chemical|aflatoxin|lead\\b|cadmium|arsenic|unapproved|unauthorised|prohibited|illegal|alkaloid|ethylene|pesticide|sildenafil|thc|cannabi|abrus|chlorate|medicin|vitamin|patulin|mercury|poison|mineral oil|moah|glycerol|sulphite|microwave', 'Chemical or toxin'),
+KIND = [('damaged glass|cause injury', 'Packaging or quality fault'), ('food safety controls|control', 'Food safety controls'), ('allergen|undeclared|incorrectly declared|not declared|not mentioned|gluten|hazelnut|peanut', 'Undeclared allergen'), ('listeria|salmonella|\\bcoli|microb|mould|mold|bacter|virus|hepatitis|botul|cereulide|norovirus|yeast|cronobacter|bacillus|cereus|under-?cooked|under-?process|stec', 'Microbial contamination'),
+ ('foreign|glass|metal|plastic|rubber|wood|stone|insect|beetle|larva|wire', 'Foreign matter'), ('toxin|histamine|chemical|aflatoxin|lead\\b|cadmium|arsenic|unapproved|unauthorised|prohibited|illegal|alkaloid|ethylene|pesticide|sildenafil|thc|cannabi|abrus|chlorate|medicin|vitamin|patulin|mercury|poison|mineral oil|moah|glycerol|monacolin|sulphite|microwave', 'Chemical or toxin'),
  ('unregistered|not registered|unapproved establishment', 'Not registered or approved'), ('label|declaration|declared|use-by|best before|date mark', 'Labelling'), ('packag|seal|ferment|spoil|chok|burst|leak|quality', 'Packaging or quality fault')]
 
 
@@ -17,7 +17,7 @@ def get(u):
     with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (compatible; foodok.org data updater)'}), timeout=60) as r: return r.read().decode('utf-8', 'ignore')
 
 
-tx = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
+tx = lambda s: re.sub(r'\s+', ' ', re.sub(r'(?:[\w.#:, -]+\{[^{}]*\}\s*)+', ' ', html.unescape(re.sub(r'<style.*?</style>|<[^>]+>', ' ', s, flags=re.S)))).strip()
 
 
 def one(rx, t):
