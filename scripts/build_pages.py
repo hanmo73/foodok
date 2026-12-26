@@ -193,6 +193,8 @@ def page(title, desc, path, crumbs, body):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{canon}">
+<meta property="og:image" content="https://foodok.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/seo.css">
 </head>
 <body>
