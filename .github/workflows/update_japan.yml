@@ -15,7 +15,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -q openpyxl xlrd
       - name: Build Japan data
-        run: python3 scripts/update_japan.py
+        run: |
+          # government sites sometimes do not answer: try up to 4 times, 3 minutes apart
+          for i in 1 2 3 4; do python3 scripts/update_japan.py && exit 0; echo "try $i failed"; [ $i = 4 ] || sleep 180; done
+          exit 1
       - name: Commit if changed
         run: |
           git config user.name "github-actions"
