@@ -96,7 +96,7 @@ def run(out_file, listing, read, name):
 def nz_list(have, short):
     t = get('https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products')
     L = list(dict.fromkeys(re.findall(r'<li><a href="([^"]*/recalled-food-products/[^"]+)"', t)))
-    if len(L) < 50: raise SystemExit('newzealand: list page looks wrong')
+    if len(L) < 50: raise SystemExit('newzealand: list page looks wrong: %d links, %d characters, title %r, text %r' % (len(L), len(t), one(r'<title[^>]*>(.*?)</title>', t), tx(t)[:200]))
     return [urllib.parse.urljoin('https://www.mpi.govt.nz', html.unescape(u)) for u in (L[:40] if short else L)]
 
 
