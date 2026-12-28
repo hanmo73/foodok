@@ -225,10 +225,21 @@ footer p{margin:0 0 10px}
     <form id="sform" role="search">
       <select id="agency" aria-label="Agency">
         <option value="all">All agencies</option>
+        <option value="China GACC">China GACC</option>
+        <option value="Korea MFDS">Korea MFDS</option>
+        <option value="Japan MHLW">Japan MHLW</option>
+        <option value="Taiwan TFDA">Taiwan TFDA</option>
         <option value="US FDA">US FDA</option>
+        <option value="EU RASFF">EU RASFF</option>
         <option value="UK FSA">UK FSA</option>
         <option value="Canada CFIA">Canada CFIA</option>
-        <option value="EU RASFF">EU RASFF</option>
+        <option value="Singapore SFA">Singapore SFA</option>
+        <option value="Australia FSANZ">Australia FSANZ</option>
+        <option value="New Zealand MPI">New Zealand MPI</option>
+        <option value="Ireland FSAI">Ireland FSAI</option>
+        <option value="France RappelConso">France RappelConso</option>
+        <option value="Asia">Thailand, Saudi, Israel, Nepal &amp; more</option>
+        <option value="South America">South America</option>
         <option value="HK CFS Irregularity">Hong Kong CFS · Irregularity</option>
         <option value="HK CFS Incidents">Hong Kong CFS · Incidents</option>
       </select>
@@ -465,6 +476,7 @@ footer p{margin:0 0 10px}
     $("wbadge").textContent = api ? (state.tab==="fda" ? "LIVE FEED · US FDA" : "LIVE FEED · MULTI-AGENCY") : (PENDING[state.tab] ? "IN PREPARATION" : "LIVE FEED · US FDA");
     $("wbadge").style.background = (!api && PENDING[state.tab]) ? "#5b5b58" : "";
     if(DS[state.tab]){ $("wbadge").textContent = DS[state.tab].badge; $("wbadge").style.background = ""; }
+    if(usingAll()){ $("wtitle").textContent = state.q ? "Search results" : agencyLabel($("agency").value); $("wbadge").textContent = $("agency").value==="all" ? "ALL AGENCIES" : "OFFICIAL SOURCE"; }
     $("cnchips").hidden = !DS[state.tab];
     if(DS[state.tab]) $("cnhint").hidden = true;
   }
@@ -491,9 +503,11 @@ footer p{margin:0 0 10px}
       (state.tab==="chem"?"&chem=1":"")+(state.tab==="asean"?"&region=asia":"")+
       (src?"&source="+encodeURIComponent(src):"")+
       (state.q?"&q="+encodeURIComponent(state.q):"");
+    var run = allRun;
     fetch(API_BASE.replace(/\/$/,"")+"/api/alerts?"+params).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
     }).then(function(d){
+      if(run!==allRun) return;
       var rows = d.items||[]; state.total = d.total||0;
       if(!append) $("grid").innerHTML = "";
       if(!rows.length && !append){
@@ -506,8 +520,7 @@ footer p{margin:0 0 10px}
       var live = Object.keys(d.sources||{}).filter(function(k){return d.sources[k].ok;}).map(function(k){return d.sources[k].name;});
       var shown = src ? src : (live.join(", ")||"none");
       $("asof").textContent = state.total.toLocaleString()+" matching alerts · showing "+state.skip.toLocaleString()+" · sources: "+shown+" · checked "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-      showHints();
-    }).catch(function(){ apiDown = true; load(append); });
+    }).catch(function(){ if(run!==allRun) return; apiDown = true; load(append); });
   }
 
   /* ---------- Static archives: China GACC lists and EU RASFF 12-month archive ---------- */
@@ -721,15 +734,20 @@ footer p{margin:0 0 10px}
     }
     return s.loading;
   }
-  function dsWords(x,q){
-    var w = String(q||"").toLowerCase().split(/\s+/);
-    for(var i=0;i<w.length;i++){
-      if(!w[i]) continue;
-      var alt = w[i]==="chili" ? "chilli" : (w[i]==="chilli" ? "chili" : "");
-      if(x._t.indexOf(w[i])<0 && !(alt && x._t.indexOf(alt)>=0)) return false;
-    }
-    return true;
+  /* Short words must start a word, so "rice" does not find "price". "lead" must be the whole word and not "lead to". */
+  function wordTest(w){
+    var forms = /^chill?i(es|s)?$/.test(w) ? ["chili","chilli"] : [w];
+    if(!/^[a-z]+$/.test(w) || (w!=="lead" && forms[0].length>4)) return function(t){ return forms.some(function(f){ return t.indexOf(f)>=0; }); };
+    var re = new RegExp("(^|[^a-z])"+w+(w==="lead" ? "(?![a-z]| to )" : ""));
+    return function(t){ return re.test(t); };
   }
+  var wordCache = {};
+  function textMatch(t,q){
+    q = String(q||"").toLowerCase();
+    var tests = Object.prototype.hasOwnProperty.call(wordCache,q) ? wordCache[q] : (wordCache[q] = q.split(/\s+/).filter(Boolean).map(wordTest));
+    return tests.every(function(f){ return f(t); });
+  }
+  function dsWords(x,q){ return textMatch(x._t,q); }
   function dsMatch(x){ var g = GRP[state.tab]; return dsWords(x,state.q) && (!g || x.g.indexOf(g)>-1); }
   function renderChips(all){
     var m = {};
@@ -767,30 +785,85 @@ footer p{margin:0 0 10px}
       var r = $("retry"); if(r) r.addEventListener("click",function(e){ e.preventDefault(); load(false); });
     });
   }
-  function showHints(){
-    var el = $("cnhint"); if(!el) return;
-    el.hidden = true;
-    if(!state.q || state.tab!=="world") return;
-    var q = state.q, tabs = ["gacc","rasff","kr","jp","tw","sg","asia","au","nz","uk","ie","ca","fr","sa"];
-    Promise.all(tabs.map(function(t){
-      return dsLoad(t).then(function(all){ return all.filter(function(x){ return dsWords(x,q); }).length; }).catch(function(){ return 0; });
-    })).then(function(c){
-      if(q!==state.q || state.tab!=="world") return;
-      var parts = [];
-      tabs.forEach(function(t,i){
-        if(c[i]) parts.push(DS[t].name+' has <b>'+c[i].toLocaleString()+'</b> records · <a href="#" data-t="'+t+'" style="color:#b3202a">View</a>');
+  /* ---------- One search across every agency ---------- */
+  var ARCH = {"China GACC":"gacc","Korea MFDS":"kr","Japan MHLW":"jp","Taiwan TFDA":"tw","EU RASFF":"rasff","UK FSA":"uk","Canada CFIA":"ca","Singapore SFA":"sg","Australia FSANZ":"au","New Zealand MPI":"nz","Ireland FSAI":"ie","France RappelConso":"fr","Asia":"asia","South America":"sa"};
+  var LIVE_SRC = ["US FDA","HK CFS Irregularity","HK CFS Incidents"];
+  function usingAll(){ return state.tab==="world" && (!!state.q || !!ARCH[$("agency").value]); }
+  function agencyLabel(v){
+    var o = Array.prototype.filter.call($("agency").options,function(x){ return x.value===v; })[0];
+    return o ? o.textContent : v;
+  }
+  function apiAll(src,q){
+    var out = [];
+    function page(n){
+      return fetch(API_BASE.replace(/\/$/,"")+"/api/alerts?limit=100&offset="+out.length+"&source="+encodeURIComponent(src)+(q?"&q="+encodeURIComponent(q):"")).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+      }).then(function(d){
+        var items = d.items||[]; out = out.concat(items);
+        return (items.length && out.length<(d.total||0) && n<20) ? page(n+1) : out;
       });
-      if(!parts.length) return;
-      el.innerHTML = 'Also matching “'+esc(q)+'”: '+parts.join(' &nbsp;|&nbsp; ');
+    }
+    return page(1).then(function(rows){
+      return rows.filter(function(r){
+        var t = [r.title,r.summary,r.firm,r.source,r.country].join(" ");
+        return t.indexOf("…")>-1 || textMatch(t.toLowerCase(),q);
+      }).map(function(r){ return { d:r.date||"", x:r, card:uCardHTML }; });
+    });
+  }
+  function fromAgency(name,q){
+    if(ARCH[name]) return dsLoad(ARCH[name]).then(function(all){
+      return all.filter(function(x){ return dsWords(x,q); }).map(function(x){ return { d:x.d||"", x:x, card:DS[ARCH[name]].card }; });
+    });
+    return apiAll(name,q);
+  }
+  var allRun = 0, allRows = [], allNote = "";
+  function drawAll(append){
+    if(!append) $("grid").innerHTML = "";
+    var page = allRows.slice(state.skip, state.skip+PAGE);
+    $("grid").insertAdjacentHTML("beforeend", page.map(function(r){ return r.card(r.x); }).join(""));
+    state.skip += page.length;
+    $("more").hidden = state.skip >= allRows.length;
+    $("asof").textContent = allRows.length.toLocaleString()+" matching records · showing "+state.skip.toLocaleString()+", newest first"+allNote;
+  }
+  function pickAgency(v){ $("agency").value = v; load(false); scrollToWire(); }
+  function loadAll(append){
+    if(append) return drawAll(true);
+    var run = ++allRun, q = state.q, picked = $("agency").value, el = $("cnhint");
+    var names = picked==="all" ? Object.keys(ARCH).concat(LIVE_SRC) : [picked];
+    var failed = [];
+    state.skip = 0; skeleton(); $("more").hidden = true; el.hidden = true;
+    $("asof").textContent = "Searching "+(picked==="all" ? "all agencies" : agencyLabel(picked))+"…";
+    Promise.all(names.map(function(n){
+      return fromAgency(n,q).catch(function(){ failed.push(agencyLabel(n)); return []; });
+    })).then(function(lists){
+      if(run!==allRun || !usingAll()) return;
+      allRows = [].concat.apply([],lists).sort(function(a,b){ return a.d<b.d ? 1 : a.d>b.d ? -1 : 0; });
+      allNote = failed.length ? " · Did not load: "+failed.join(", ") : "";
+      if(!allRows.length){
+        $("asof").textContent = "";
+        $("grid").innerHTML = '<div class="empty">'+(failed.length ? esc(failed.join(", "))+' did not load. <a href="#" id="retry">Try again</a>.' : 'No records found'+(q?' for “'+esc(q)+'”':'')+'. Try a broader term, such as a product, a country or a problem.')+'</div>';
+        var t = $("retry"); if(t) t.addEventListener("click",function(e){ e.preventDefault(); load(false); });
+      } else drawAll(false);
+      var link = function(v,txt){ return '<a href="#" data-a="'+esc(v)+'" style="color:#b3202a">'+esc(txt)+'</a>'; };
+      if(picked!=="all"){ el.innerHTML = link("all", q ? "Search all agencies" : "Show all agencies"); }
+      else {
+        var parts = names.map(function(n,i){ return { n:n, c:lists[i].length }; }).filter(function(x){ return x.c; })
+          .sort(function(a,b){ return b.c-a.c; }).map(function(x){ return link(x.n,agencyLabel(x.n))+' <b>'+x.c.toLocaleString()+'</b>'; });
+        if(!parts.length) return;
+        el.innerHTML = 'By agency: '+parts.join(' &nbsp;|&nbsp; ');
+      }
       el.hidden = false;
-      Array.prototype.forEach.call(el.querySelectorAll("a[data-t]"),function(a){
-        a.addEventListener("click",function(e){ e.preventDefault(); selectTab(a.getAttribute("data-t")); load(false); scrollToWire(); });
+      Array.prototype.forEach.call(el.querySelectorAll("a[data-a]"),function(a){
+        a.addEventListener("click",function(e){ e.preventDefault(); pickAgency(a.getAttribute("data-a")); });
       });
     });
   }
 
   function load(append){
+    if(!append) allRun++;
     setHead();
+    if(!append) $("cnhint").hidden = true;
+    if(usingAll()) return loadAll(append);
     if(DS[state.tab]) return loadDataset(append);
     if(usingApi()) return loadUnified(append);
     if(PENDING[state.tab] && !state.q){
@@ -816,7 +889,6 @@ footer p{margin:0 0 10px}
       state.skip += rows.length;
       $("more").hidden = state.skip >= state.total;
       $("asof").textContent = state.total.toLocaleString()+" matching alerts · showing "+state.skip.toLocaleString()+" · checked "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · Source: U.S. FDA via openFDA";
-      showHints();
     }).catch(function(){
       if(!append) $("grid").innerHTML = '<div class="empty">The data service did not respond. <a href="#" id="retry">Try again</a>.</div>';
       var r = $("retry"); if(r) r.addEventListener("click",function(e){ e.preventDefault(); load(false); });
@@ -835,7 +907,7 @@ footer p{margin:0 0 10px}
     e.preventDefault();
     state.q = $("qinput").value.trim();
     if((state.q || $("agency").value!=="all") && PENDING[state.tab]) selectTab("world");
-    if(DS[state.tab] && $("agency").value!=="all") selectTab("world");
+    if((DS[state.tab] || ARCH[$("agency").value]) && $("agency").value!=="all") selectTab("world");
     load(false);
     scrollToWire();
   });
