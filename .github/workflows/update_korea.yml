@@ -17,7 +17,15 @@ jobs:
       - name: Build Korea data
         run: |
           RC=0
-          python3 scripts/update_korea.py "${{ github.event.inputs.mode || 'live' }}" > out.txt 2>&1 || RC=$?
+          # government sites sometimes do not answer: try up to 4 times, 3 minutes apart
+          for i in 1 2 3 4; do
+            RC=0
+            python3 scripts/update_korea.py "${{ github.event.inputs.mode || 'live' }}" > out.txt 2>&1 || RC=$?
+            cat out.txt
+            [ $RC = 0 ] && break
+            echo "try $i failed"
+            [ $i = 4 ] || sleep 180
+          done
           { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $RC
       - name: Commit
