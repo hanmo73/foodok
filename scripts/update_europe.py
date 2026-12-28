@@ -92,6 +92,7 @@ def fetch_rows(cutoff):
             dd = iso(n.get("ecValidationDate"))
             page_dates.append(dd)
             rows.append({
+                "id": n.get("notifId"),
                 "d": dd,
                 "s": n.get("subject"),
                 "cat": (n.get("productCategory") or {}).get("description"),
@@ -148,7 +149,7 @@ def main():
     if SRC:
         with open(SRC, encoding="utf-8") as f:
             rows = json.load(f)["rows"]
-            rows = [{"d": r["d"], "s": r["s"], "cat": r["cat"], "cls": r["cls"], "risk": r["risk"],
+            rows = [{"id": r.get("id"), "d": r["d"], "s": r["s"], "cat": r["cat"], "cls": r["cls"], "risk": r["risk"],
                      "n": r["n"], "o": r["o"]} for r in rows]
     else:
         rows = fetch_rows(cutoff)
@@ -178,7 +179,7 @@ def main():
             "d": r["d"], "s": r["s"].strip(), "f": f,
             "o": [x for x in r["o"] if x], "n": r["n"] or "",
             "r": r["risk"] or "", "cl": r["cls"] or "",
-            "g": g, "h": [],
+            "g": g, "h": [], "i": r.get("id") or 0,
         })
     out.sort(key=lambda x: x["d"], reverse=True)
 

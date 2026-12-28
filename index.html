@@ -270,7 +270,7 @@ footer p{margin:0 0 10px}
       <p>Protecting people everywhere by monitoring toxic chemical residues, heavy metals, and biological risks across the international food supply chain.</p>
       <div class="note">
         <h3>Free, no sign-up</h3>
-        <p>No account needed. We do not ask for your name or phone number. Every alert links to its official government source.</p>
+        <p>No account needed. We do not ask for your name or phone number. Each record links to the official notice, or to the agency’s official list.</p>
       </div>
       <div class="note">
         <h3>Auto-translation</h3>
@@ -462,6 +462,7 @@ footer p{margin:0 0 10px}
       '<h3>'+esc(clip(r.product_description,110))+'</h3>'+
       '<p>'+esc(clip(r.reason_for_recall,210))+'</p>'+
       '<div class="foot">'+esc(r.recalling_firm||"")+(r.state?" · "+esc(r.state):"")+(r.status?" · "+esc(r.status):"")+'</div>'+
+      srcLink("https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts","Official list")+
     '</article>';
   }
   function skeleton(){ var s=""; for(var i=0;i<6;i++) s+='<div class="skel"></div>'; $("grid").innerHTML=s; }
@@ -530,6 +531,16 @@ footer p{margin:0 0 10px}
     var d = new Date(+m.slice(0,4), +m.slice(5,7)-1, 1);
     return d.toLocaleDateString("en-US",{month:"short",year:"numeric"});
   }
+  function srcLink(url,label){ return '<div class="foot"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a></div>'; }
+  /* China: one official page per month. A month that is not listed here opens the index page of all months. */
+  var CN_BASE = "http://jckspj.customs.gov.cn/spj/";
+  var CN_PAGE = {
+    "2026-10":"2026-12/03/article_2026120317592023886.html", "2026-09":"2026-10/20/article_2026102011164951097.html",
+    "2026-08":"2026-09/20/article_2026092011143875549.html", "2026-07":"2026-09/01/article_2026090116381932979.html",
+    "2026-06":"2026-07/16/article_2026071610360666332.html", "2026-05":"2026-06/22/article_2026062211314769471.html",
+    "2026-04":"2026-05/18/article_2026051810171563978.html", "2026-03":"2026-04/21/article_2026042109061145853.html",
+    "2026-02":"2026-03/27/article_2026032709272510596.html", "2026-01":"2026-03/06/article_2026030614545312350.html"
+  };
   var DS = {
     gacc:{ file:"/china.json", badge:"OFFICIAL LISTS · CHINA GACC", name:"China GACC",
       line:"China General Administration of Customs (GACC) monthly lists, ",
@@ -541,6 +552,7 @@ footer p{margin:0 0 10px}
           '<h3>'+esc(x.s)+'</h3>'+
           '<p>Origin: '+esc(x.o)+' · Port: '+esc(x.n)+(x.w?' · '+Math.round(x.w).toLocaleString()+' kg':'')+'</p>'+
           '<div class="foot">'+esc(x.zh)+(x.mf?' · '+esc(x.mf):'')+' · '+esc(x.g.join(", "))+'</div>'+
+          srcLink(CN_BASE+(CN_PAGE[x.d]||"xxfw39/fxyj47/4677516/index.html"),"Official list")+
         '</article>';
       } },
     rasff:{ file:"/europe.json", badge:"OFFICIAL ALERTS · EU RASFF", name:"EU RASFF",
@@ -553,6 +565,7 @@ footer p{margin:0 0 10px}
           '<h3>'+esc(x.s)+'</h3>'+
           '<p>Origin: '+esc(x.o.length?x.o.join(", "):"Not stated")+' · Reported by: '+esc(x.n)+'</p>'+
           '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
+          srcLink(x.i ? "https://webgate.ec.europa.eu/rasff-window/screen/notification/"+x.i : "https://webgate.ec.europa.eu/rasff-window/screen/search",x.i ? "Official notice" : "Official search")+
         '</article>';
       } }
   };
@@ -568,6 +581,7 @@ footer p{margin:0 0 10px}
           '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
           '<div class="foot" style="margin-top:6px">'+esc(x.ko)+(x.mf?' · '+esc(x.mf):'')+'</div>'+
           (x.kr?'<div class="foot" style="margin-top:4px">'+esc(x.kr.length>150?x.kr.slice(0,149)+"…":x.kr)+'</div>':'')+
+          srcLink("https://impfood.mfds.go.kr/CFCEE01F01","Official list")+
         '</article>';
       } };
   DS.jp = { file:"/japan.json", badge:"OFFICIAL LISTS · JAPAN MHLW", name:"Japan MHLW",
@@ -582,6 +596,7 @@ footer p{margin:0 0 10px}
           '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
           '<div class="foot" style="margin-top:6px">'+esc(clip(x.ko,110))+(x.mf?' · '+esc(clip(x.mf,90)):'')+'</div>'+
           (x.kr?'<div class="foot" style="margin-top:4px">'+esc(clip(x.kr,150))+'</div>':'')+
+          srcLink("https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/ihan/index.html","Official list")+
         '</article>';
       } };
   DS.tw = { file:"/taiwan.json", badge:"OFFICIAL LISTS · TAIWAN TFDA", name:"Taiwan TFDA",
@@ -596,6 +611,7 @@ footer p{margin:0 0 10px}
           '<div class="foot">'+esc(x.f)+' · '+esc(x.g.join(", "))+'</div>'+
           '<div class="foot" style="margin-top:6px">'+esc(x.zh)+(x.mf?' · '+esc(clip(x.mf,90)):'')+'</div>'+
           '<div class="foot" style="margin-top:4px">'+esc(clip(x.kr,150))+'</div>'+
+          srcLink("https://www.fda.gov.tw/UnsafeFood/UnsafeFood.aspx","Official list")+
         '</article>';
       } };
   DS.au = { file:"/australia.json", badge:"OFFICIAL ALERTS · AUSTRALIA FSANZ", name:"Australia FSANZ",
