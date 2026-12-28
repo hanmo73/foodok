@@ -82,6 +82,21 @@ nav.sections button:hover{color:var(--red)}
 .chips[hidden]{display:none}
 .chips button{background:none;border:1px solid var(--hair);border-radius:99px;padding:5px 13px;font:500 13px var(--sans);color:var(--muted);cursor:pointer}
 .chips button:hover{border-color:var(--ink);color:var(--ink)}
+.watch{max-width:760px;margin:28px auto 0;border-top:1px solid var(--rule);padding-top:14px}
+.watch h2{margin:0;font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:700}
+.watch p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.watch ul{list-style:none;margin:8px 0 0;padding:0}
+.watch li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--hair)}
+.watch button{background:none;border:0;font:500 14px var(--sans);color:var(--ink);cursor:pointer;min-height:44px;padding:8px 0}
+.watch .open{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-width:0}
+.watch .open b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.watch .open span{white-space:nowrap;font-size:13px;color:var(--muted)}
+.watch .open span.new{background:var(--red);color:#fff;font-weight:700;padding:3px 9px}
+.watch .rm{color:var(--muted);font-size:13px;text-decoration:underline;padding:8px 0 8px 8px}
+.savew{background:var(--ink);color:#fff;border:0;font:600 14px var(--sans);min-height:44px;padding:10px 18px;margin:12px 0 0;cursor:pointer}
+.savew:hover{background:var(--red)}
+.savew[disabled]{background:none;color:var(--muted);border:1px solid var(--hair);cursor:default}
+.savew[hidden]{display:none}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--hair)}
@@ -257,6 +272,12 @@ footer p{margin:0 0 10px}
     <button type="button" data-q="pesticide">pesticide</button>
   </div>
 
+  <section class="watch" id="watch" aria-label="My watchlist">
+    <h2>My watchlist</h2>
+    <p id="watchnote">Search a food and a country, such as chili vietnam. Then tap “Save to my watchlist” to see new records here.</p>
+    <ul id="watchrows"></ul>
+  </section>
+
   <section class="stats" id="stats" aria-label="Last 90 days at a glance">
     <div class="stat red"><div class="n" id="s1">–</div><div class="l">US FDA Class I recalls, serious health risk (90 days)</div></div>
     <div class="stat"><div class="n" id="s2">–</div><div class="l">US FDA Class II recalls (90 days)</div></div>
@@ -322,6 +343,7 @@ footer p{margin:0 0 10px}
       <span class="badge" id="wbadge">LIVE FEED · US FDA</span>
     </div>
     <p class="asof" id="asof"></p>
+    <button class="savew" id="savew" type="button" hidden>Save to my watchlist</button>
     <p class="asof" id="cnhint" hidden></p>
     <div class="chips" id="cnchips" hidden style="justify-content:flex-start;margin:12px 0 0"></div>
     <div class="grid" id="grid"></div>
@@ -752,7 +774,7 @@ footer p{margin:0 0 10px}
   }
   /* Short words must start a word, so "rice" does not find "price". "lead" must be the whole word and not "lead to". */
   function wordTest(w){
-    var forms = /^chill?i(es|s)?$/.test(w) ? ["chili","chilli"] : [w];
+    var forms = /^chill?i(es|s)?$/.test(w) ? ["chili","chilli"] : /^(turkey|türkiye|turkiye)$/.test(w) ? ["turkey","türkiye"] : [w];
     if(!/^[a-z]+$/.test(w) || (w!=="lead" && forms[0].length>4)) return function(t){ return forms.some(function(f){ return t.indexOf(f)>=0; }); };
     var re = new RegExp("(^|[^a-z])"+w+(w==="lead" ? "(?![a-z]| to )" : ""));
     return function(t){ return re.test(t); };
@@ -833,13 +855,95 @@ footer p{margin:0 0 10px}
     return apiAll(name,q);
   }
   var allRun = 0, allRows = [], allNote = "";
+
+  /* ---------- My watchlist: saved in this browser only ---------- */
+  var WKEY = "foodok.watch.v1", WMAX = 20, WDAYS = 150;
+  var watch = [], watchNew = {}, watchBusy = {};
+  try{ watch = (JSON.parse(localStorage.getItem(WKEY))||[]).filter(function(w){ return w && typeof w.q==="string" && w.q; }).map(function(w){ return { q:w.q, seen:w.seen||{} }; }); }catch(e){ watch = []; }
+  function watchStore(){ try{ localStorage.setItem(WKEY, JSON.stringify(watch)); return true; }catch(e){ return false; } }
+  function watchKey(q){ return String(q||"").toLowerCase().replace(/\s+/g," ").trim(); }
+  function watchFind(q){ q = watchKey(q); return watch.filter(function(w){ return w.q===q; })[0]; }
+  function rowKey(r){
+    var x = r.x, t = [r.d,x.s||x.title,x.o,x.zh||x.ko||"",x.mf||x.firm||"",x.w||"",x.i||x.u||x.url||""].join("|"), h = 5381, g = 52711;
+    for(var i=0;i<t.length;i++){ var c = t.charCodeAt(i); h = (h*33 ^ c)>>>0; g = (g*31 + c)>>>0; }
+    return h.toString(36)+g.toString(36);
+  }
+  function watchCut(){ var d = new Date(); d.setDate(d.getDate()-WDAYS); return d.toISOString().slice(0,7); }
+  /* Finds records that were not there last time. An agency that is checked for the first time only sets the starting point. */
+  function watchCheck(w){
+    var cut = watchCut(), names = Object.keys(ARCH).concat(LIVE_SRC), fresh = [], failed = 0;
+    watchBusy[w.q] = true;
+    return Promise.all(names.map(function(n){
+      return fromAgency(n,w.q).then(function(rows){
+        rows = rows.filter(function(r){ return r.d.slice(0,7)>=cut; });
+        var keys = rows.map(rowKey);
+        if(!w.seen[n]){ w.seen[n] = keys; return; }
+        var old = {}; w.seen[n].forEach(function(k){ old[k] = 1; });
+        rows.forEach(function(r,i){ if(!old[keys[i]]) fresh.push({ d:r.d, x:r.x, card:r.card, n:n, k:keys[i] }); });
+      }).catch(function(){ failed++; });
+    })).then(function(){
+      watchBusy[w.q] = false;
+      fresh.sort(function(a,b){ return a.d<b.d ? 1 : a.d>b.d ? -1 : 0; });
+      watchNew[w.q] = { rows:fresh, failed:failed };
+      watchStore(); drawWatch();
+    });
+  }
+  function watchSeen(w){
+    var f = watchNew[w.q]; if(!f) return;
+    f.rows.forEach(function(r){ w.seen[r.n].push(r.k); });
+    watchNew[w.q] = { rows:[], failed:f.failed }; watchStore(); drawWatch();
+  }
+  function drawWatch(){
+    $("watchnote").hidden = !!watch.length;
+    $("watchrows").innerHTML = watch.map(function(w,i){
+      var f = watchNew[w.q], n = f ? f.rows.length : 0;
+      var txt = !f || watchBusy[w.q] ? "Checking…" : n ? n.toLocaleString()+" new" : f.failed ? "Some agencies did not load" : "No new records";
+      return '<li><button type="button" class="open" data-i="'+i+'"><b class="notranslate">'+esc(w.q)+'</b><span'+(n?' class="new"':'')+'>'+txt+'</span></button>'+
+        '<button type="button" class="rm" data-i="'+i+'" aria-label="Remove '+esc(w.q)+'">Remove</button></li>';
+    }).join("");
+  }
+  function drawSave(){
+    var b = $("savew"), on = usingAll() && !!state.q;
+    b.hidden = !on; if(!on) return;
+    var has = !!watchFind(state.q);
+    b.disabled = has || watch.length>=WMAX;
+    b.textContent = has ? "Saved in my watchlist" : watch.length>=WMAX ? "Watchlist is full ("+WMAX+")" : "Save to my watchlist";
+  }
+  function openWatch(w){
+    var f = watchNew[w.q], rows = f ? f.rows : [];
+    selectTab("world"); $("agency").value = "all"; $("qinput").value = w.q; state.q = w.q;
+    if(!rows.length){ load(false); scrollToWire(); return; }
+    allRun++; setHead(); $("wtitle").textContent = "New records";
+    allRows = rows; allNote = ""; state.skip = 0; drawAll(false); drawSave();
+    var el = $("cnhint");
+    el.innerHTML = '<a href="#" style="color:#b3202a">Show all records for “<span class="notranslate">'+esc(w.q)+'</span>”</a>'; el.hidden = false;
+    el.querySelector("a").addEventListener("click",function(e){ e.preventDefault(); load(false); scrollToWire(); });
+    watchSeen(w); scrollToWire();
+  }
+  $("savew").addEventListener("click",function(){
+    var q = watchKey(state.q); if(!q || watchFind(q) || watch.length>=WMAX) return;
+    var w = { q:q, seen:{} }; watch.push(w);
+    if(!watchStore()){ watch.pop(); $("savew").textContent = "This browser does not allow saving"; $("savew").disabled = true; return; }
+    drawWatch(); drawSave(); watchCheck(w);
+  });
+  $("watchrows").addEventListener("click",function(e){
+    var b = e.target.closest ? e.target.closest("button") : null; if(!b) return;
+    var w = watch[+b.getAttribute("data-i")]; if(!w) return;
+    if(b.className==="rm"){ watch.splice(watch.indexOf(w),1); delete watchNew[w.q]; watchStore(); drawWatch(); drawSave(); }
+    else openWatch(w);
+  });
+  function startWatch(){
+    drawWatch();
+    watch.slice().reduce(function(p,w){ return p.then(function(){ return watchCheck(w); }); }, Promise.resolve());
+  }
+
   function drawAll(append){
     if(!append) $("grid").innerHTML = "";
     var page = allRows.slice(state.skip, state.skip+PAGE);
     $("grid").insertAdjacentHTML("beforeend", page.map(function(r){ return r.card(r.x); }).join(""));
     state.skip += page.length;
     $("more").hidden = state.skip >= allRows.length;
-    $("asof").textContent = allRows.length.toLocaleString()+" matching records · showing "+state.skip.toLocaleString()+", newest first"+allNote;
+    $("asof").textContent = allRows.length.toLocaleString()+(allRows.length===1 ? " matching record" : " matching records")+" · showing "+state.skip.toLocaleString()+", newest first"+allNote;
   }
   function pickAgency(v){ $("agency").value = v; load(false); scrollToWire(); }
   function loadAll(append){
@@ -879,6 +983,7 @@ footer p{margin:0 0 10px}
     if(!append) allRun++;
     setHead();
     if(!append) $("cnhint").hidden = true;
+    drawSave();
     if(usingAll()) return loadAll(append);
     if(DS[state.tab]) return loadDataset(append);
     if(usingApi()) return loadUnified(append);
@@ -989,7 +1094,7 @@ footer p{margin:0 0 10px}
     });
   }
 
-  loadStats(); loadLead(); load(false); loadCoverage();
+  loadStats(); loadLead(); load(false); loadCoverage(); startWatch();
 })();
 
 /* Google Translate widget (optional, fails silently) */
