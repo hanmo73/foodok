@@ -1,23 +1,24 @@
 name: Update New Zealand data
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 4 * * *"
 permissions:
-  contents: write
+  contents: read
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Read new New Zealand recalls
+      - name: Look at the list page
         run: |
-          # government sites sometimes do not answer: try up to 4 times, 3 minutes apart
-          for i in 1 2 3 4; do python3 scripts/update_nz_ie.py newzealand && exit 0; echo "try $i failed"; [ $i = 4 ] || sleep 180; done
-          exit 1
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add newzealand.json
-          git diff --cached --quiet || (git commit -m "Update New Zealand data" && git pull --rebase && git push)
+          python3 - <<'PY'
+          import urllib.request as r,re
+          u='https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products'
+          x=r.urlopen(r.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; foodok.org data updater)'}),timeout=60)
+          t=x.read().decode('utf-8','ignore')
+          print('Z',x.status,x.geturl(),len(t),re.findall(r'<title>(.*?)</title>',t,re.S)[:1])
+          print('Z strict',len(set(re.findall(r'<li><a href="([^"]*/recalled-food-products/[^"]+)"',t))))
+          L=list(dict.fromkeys(re.findall(r'href="([^"]*/recalled-food-products/[^"]+)"',t)))
+          print('Z loose',len(L),L[:4],L[-2:])
+          i=t.find('/recalled-food-products/'); print('Z ctx',repr(t[max(0,i-500):i+500]))
+          print('Z head',repr(t[:600]))
+          for m in re.findall(r'<h[23][^>]*>.*?</h[23]>',t,re.S)[:25]: print('Z',repr(m[:160]))
+          PY
