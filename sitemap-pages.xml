@@ -130,8 +130,8 @@
 <url><loc>https://foodok.org/hazard/mycotoxins/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/hazard/pesticide-residues/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/hazard/chemical-contaminants/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://foodok.org/hazard/allergens/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/hazard/foreign-bodies/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://foodok.org/hazard/allergens/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/russia/meat-and-poultry/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/russia/fats-and-oils/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/belarus/fats-and-oils/</loc><lastmod>2026-12-29</lastmod></url>
@@ -257,8 +257,9 @@
 <url><loc>https://foodok.org/origin/netherlands/milk-and-eggs/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/netherlands/supplements-and-fortified-foods/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/russia/supplements-and-fortified-foods/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://foodok.org/origin/netherlands/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/turkey/fruit-and-vegetables/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://foodok.org/origin/belgium/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://foodok.org/origin/netherlands/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/pakistan/cereals-bakery-and-sweets/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/romania/meat-and-poultry/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/china/food-contact-materials/</loc><lastmod>2026-12-29</lastmod></url>
@@ -295,7 +296,6 @@
 <url><loc>https://foodok.org/origin/france/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/belgium/fruit-and-vegetables/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/poland/fruit-and-vegetables/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://foodok.org/origin/belgium/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/bangladesh/fruit-and-vegetables/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/czechia/feed-and-pet-food/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://foodok.org/origin/georgia/nuts-and-seeds/</loc><lastmod>2026-12-29</lastmod></url>
