@@ -116,7 +116,7 @@ nav.sections button:hover{color:var(--red)}
 .stat.red .n{color:var(--red)}
 
 /* front page grid */
-.front{display:grid;grid-template-columns:1fr 1.7fr 1.1fr;gap:0;margin-top:34px}
+.front{display:grid;grid-template-columns:1fr 2.2fr;gap:0;margin-top:34px}
 .col{padding:0 26px}
 .col:first-child{padding-left:0}
 .col:last-child{padding-right:0}
@@ -133,9 +133,10 @@ h2.kicker{font-family:var(--serif);font-size:22px;line-height:1.2;margin:0 0 12p
 .lead .by{font-size:13px;color:var(--muted);padding-top:12px;border-top:1px solid var(--hair)}
 .lead .static h2{margin-bottom:12px}
 
-.hubs ul{list-style:none;margin:0;padding:0}
-.hubs li{border:1px solid var(--hair);background:#fff;margin-bottom:8px}
-.hubs a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;font-size:14px}
+.hubs{margin-top:44px}
+.hubs ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px}
+.hubs li{border:1px solid var(--hair);background:#fff}
+.hubs a{height:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;font-size:14px}
 .hubs a:hover{background:var(--ink);color:#fff}
 .hubs .code{font:600 11px var(--sans);letter-spacing:.04em;background:#ececE8;color:var(--ink);padding:3px 7px;border-radius:2px;white-space:nowrap}
 .hubs a:hover .code{background:#333;color:#fff}
@@ -187,6 +188,7 @@ footer p{margin:0 0 10px}
   .col + .col{border-left:0;border-top:1px solid var(--hair);margin-top:28px;padding-top:28px}
   .lead{order:-1;margin-bottom:0}
   .grid{grid-template-columns:1fr 1fr}
+  .hubs ul{grid-template-columns:1fr 1fr}
   .card,.card:nth-child(3n+2),.card:nth-child(3n){padding:22px 0;border-left:0}
   .card:nth-child(even){padding-left:22px;border-left:1px solid var(--hair)}
   .card:nth-child(odd){padding-right:22px}
@@ -201,6 +203,7 @@ footer p{margin:0 0 10px}
   .strip .tag{order:3;flex-basis:100%;text-align:left}
   nav.sections ul{justify-content:flex-start;gap:24px;padding:0 4px}
   .grid{grid-template-columns:1fr}
+  .hubs ul{grid-template-columns:1fr}
   .card,.card:nth-child(even),.card:nth-child(odd){padding:20px 0;border-left:0}
   .search select{max-width:110px;font-size:14px}
   footer .cols{grid-template-columns:1fr}
@@ -320,35 +323,6 @@ footer p{margin:0 0 10px}
         <p class="dek">By aggregating government inspection data, pesticide violations, and heavy metal contamination reports into one searchable hub, Food OK makes official food safety information easier to find for traders and everyday consumers.</p>
       </div>
     </div>
-
-    <div class="col hubs">
-      <h2 class="kicker">Regulatory Hubs</h2>
-      <p>Official global customs and food safety authorities:</p>
-      <ul>
-        <li class="live"><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener"><span>United States (Food and Drug Administration)</span><span class="code">US FDA · LIVE</span></a></li>
-        <li class="live"><a href="http://english.customs.gov.cn/" target="_blank" rel="noopener"><span>China (Customs General Administration)</span><span class="code">GACC · LISTS</span></a></li>
-        <li class="live"><a href="https://www.mhlw.go.jp/english/" target="_blank" rel="noopener"><span>Japan (Health, Labour &amp; Welfare)</span><span class="code">MHLW · LISTS</span></a></li>
-        <li><a href="https://www.efsa.europa.eu/en" target="_blank" rel="noopener"><span>Europe (Food Safety Authority)</span><span class="code">EFSA</span></a></li>
-        <li class="live"><a href="https://www.mfds.go.kr/eng/index.do" target="_blank" rel="noopener"><span>Korea (Food and Drug Safety)</span><span class="code">MFDS · LISTS</span></a></li>
-        <li class="live"><a href="https://www.fda.gov.tw/ENG/" target="_blank" rel="noopener"><span>Taiwan (Food and Drug Administration)</span><span class="code">TFDA · LISTS</span></a></li>
-        <li class="live"><a href="https://www.foodstandards.gov.au/food-recalls" target="_blank" rel="noopener"><span>Australia (Food Standards)</span><span class="code">FSANZ · ALERTS</span></a></li>
-        <li class="live"><a href="https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products" target="_blank" rel="noopener"><span>New Zealand (Food Safety, MPI)</span><span class="code">MPI · ALERTS</span></a></li>
-        <li class="live"><a href="https://www.fsai.ie/" target="_blank" rel="noopener"><span>Ireland (Food Safety Authority)</span><span class="code">FSAI · ALERTS</span></a></li>
-        <li class="live"><a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener"><span>France (RappelConso)</span><span class="code">FRANCE · LIVE</span></a></li>
-        <li class="live"><a href="https://www.invima.gov.co/alertas-sanitarias" target="_blank" rel="noopener"><span>Colombia (INVIMA)</span><span class="code">INVIMA · ALERTS</span></a></li>
-        <li class="live"><a href="https://www.argentina.gob.ar/senasa" target="_blank" rel="noopener"><span>Argentina (SENASA)</span><span class="code">SENASA · ALERTS</span></a></li>
-        <li class="live"><a href="https://inspection.canada.ca/en" target="_blank" rel="noopener"><span>Canada (Food Inspection Agency)</span><span class="code">CFIA · LIVE</span></a></li>
-        <li class="live"><a href="https://www.sfa.gov.sg/" target="_blank" rel="noopener"><span>Singapore (Food Agency)</span><span class="code">SFA · ALERTS</span></a></li>
-        <li class="live"><a href="https://food.fda.moph.go.th/" target="_blank" rel="noopener"><span>Thailand (Food and Drug Administration)</span><span class="code">FDA THAI · TESTS</span></a></li>
-        <li class="live"><a href="https://www.sfda.gov.sa/en/warnings" target="_blank" rel="noopener"><span>Saudi Arabia (Food and Drug Authority)</span><span class="code">SFDA · ALERTS</span></a></li>
-        <li class="live"><a href="https://www.gov.il/en/departments/ministry_of_health" target="_blank" rel="noopener"><span>Israel (Ministry of Health)</span><span class="code">MOH · ALERTS</span></a></li>
-        <li class="live"><a href="https://dftqc.gov.np/" target="_blank" rel="noopener"><span>Nepal (Food Technology and Quality Control)</span><span class="code">DFTQC · RECALLS</span></a></li>
-        <li class="live"><a href="https://www.pom.go.id/" target="_blank" rel="noopener"><span>Indonesia (Food and Drug Authority)</span><span class="code">BPOM · ALERTS</span></a></li>
-        <li class="live"><a href="https://bdfa.gov.bn/news/" target="_blank" rel="noopener"><span>Brunei (Food Authority)</span><span class="code">BDFA · ALERTS</span></a></li>
-        <li><a href="https://www.moh.gov.my/" target="_blank" rel="noopener"><span>Malaysia (Ministry of Health)</span><span class="code">MOH</span></a></li>
-        <li class="live"><a href="https://www.cfs.gov.hk/english/index.html" target="_blank" rel="noopener"><span>Hong Kong (Centre for Food Safety)</span><span class="code">HK CFS · LIVE</span></a></li>
-      </ul>
-    </div>
   </section>
 
   <section class="wire" id="wire" aria-live="polite">
@@ -362,6 +336,35 @@ footer p{margin:0 0 10px}
     <div class="chips" id="cnchips" hidden style="justify-content:flex-start;margin:12px 0 0"></div>
     <div class="grid" id="grid"></div>
     <button class="more" id="more" hidden>Load more alerts</button>
+  </section>
+
+  <section class="hubs" aria-label="Regulatory hubs">
+    <div class="wirehead"><h2>Regulatory Hubs</h2></div>
+    <p class="asof">Official global customs and food safety authorities</p>
+    <ul>
+      <li class="live"><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener"><span>United States (Food and Drug Administration)</span><span class="code">US FDA · LIVE</span></a></li>
+      <li class="live"><a href="http://english.customs.gov.cn/" target="_blank" rel="noopener"><span>China (Customs General Administration)</span><span class="code">GACC · LISTS</span></a></li>
+      <li class="live"><a href="https://www.mhlw.go.jp/english/" target="_blank" rel="noopener"><span>Japan (Health, Labour &amp; Welfare)</span><span class="code">MHLW · LISTS</span></a></li>
+      <li><a href="https://www.efsa.europa.eu/en" target="_blank" rel="noopener"><span>Europe (Food Safety Authority)</span><span class="code">EFSA</span></a></li>
+      <li class="live"><a href="https://www.mfds.go.kr/eng/index.do" target="_blank" rel="noopener"><span>Korea (Food and Drug Safety)</span><span class="code">MFDS · LISTS</span></a></li>
+      <li class="live"><a href="https://www.fda.gov.tw/ENG/" target="_blank" rel="noopener"><span>Taiwan (Food and Drug Administration)</span><span class="code">TFDA · LISTS</span></a></li>
+      <li class="live"><a href="https://www.foodstandards.gov.au/food-recalls" target="_blank" rel="noopener"><span>Australia (Food Standards)</span><span class="code">FSANZ · ALERTS</span></a></li>
+      <li class="live"><a href="https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products" target="_blank" rel="noopener"><span>New Zealand (Food Safety, MPI)</span><span class="code">MPI · ALERTS</span></a></li>
+      <li class="live"><a href="https://www.fsai.ie/" target="_blank" rel="noopener"><span>Ireland (Food Safety Authority)</span><span class="code">FSAI · ALERTS</span></a></li>
+      <li class="live"><a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener"><span>France (RappelConso)</span><span class="code">FRANCE · LIVE</span></a></li>
+      <li class="live"><a href="https://www.invima.gov.co/alertas-sanitarias" target="_blank" rel="noopener"><span>Colombia (INVIMA)</span><span class="code">INVIMA · ALERTS</span></a></li>
+      <li class="live"><a href="https://www.argentina.gob.ar/senasa" target="_blank" rel="noopener"><span>Argentina (SENASA)</span><span class="code">SENASA · ALERTS</span></a></li>
+      <li class="live"><a href="https://inspection.canada.ca/en" target="_blank" rel="noopener"><span>Canada (Food Inspection Agency)</span><span class="code">CFIA · LIVE</span></a></li>
+      <li class="live"><a href="https://www.sfa.gov.sg/" target="_blank" rel="noopener"><span>Singapore (Food Agency)</span><span class="code">SFA · ALERTS</span></a></li>
+      <li class="live"><a href="https://food.fda.moph.go.th/" target="_blank" rel="noopener"><span>Thailand (Food and Drug Administration)</span><span class="code">FDA THAI · TESTS</span></a></li>
+      <li class="live"><a href="https://www.sfda.gov.sa/en/warnings" target="_blank" rel="noopener"><span>Saudi Arabia (Food and Drug Authority)</span><span class="code">SFDA · ALERTS</span></a></li>
+      <li class="live"><a href="https://www.gov.il/en/departments/ministry_of_health" target="_blank" rel="noopener"><span>Israel (Ministry of Health)</span><span class="code">MOH · ALERTS</span></a></li>
+      <li class="live"><a href="https://dftqc.gov.np/" target="_blank" rel="noopener"><span>Nepal (Food Technology and Quality Control)</span><span class="code">DFTQC · RECALLS</span></a></li>
+      <li class="live"><a href="https://www.pom.go.id/" target="_blank" rel="noopener"><span>Indonesia (Food and Drug Authority)</span><span class="code">BPOM · ALERTS</span></a></li>
+      <li class="live"><a href="https://bdfa.gov.bn/news/" target="_blank" rel="noopener"><span>Brunei (Food Authority)</span><span class="code">BDFA · ALERTS</span></a></li>
+      <li><a href="https://www.moh.gov.my/" target="_blank" rel="noopener"><span>Malaysia (Ministry of Health)</span><span class="code">MOH</span></a></li>
+      <li class="live"><a href="https://www.cfs.gov.hk/english/index.html" target="_blank" rel="noopener"><span>Hong Kong (Centre for Food Safety)</span><span class="code">HK CFS · LIVE</span></a></li>
+    </ul>
   </section>
 
   <section class="cov" aria-label="Data coverage">
