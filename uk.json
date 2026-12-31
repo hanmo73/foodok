@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-AA-64-2026",
+  "date": "2026-12-30",
+  "type": "",
+  "title": "La Chocolatrice recalls Caramel Bonbons because of undeclared nuts and peanuts",
+  "product": "Caramel Bonbons",
+  "reason": "Almonds (nuts), Hazelnuts (nuts), Pistachios (nuts) and Peanuts\nThis product contains almonds (nuts), hazelnuts (nuts), pistachios (nuts) and peanuts making it a possible health risk for anyone with an allergy to almonds (nuts), hazelnuts (nuts), pistachios (nuts) and peanuts.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-aa-64-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-63-2026",
   "date": "2026-12-22",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "John West Sardines in Tomato Sauce",
   "reason": "The presence of suspected bacterial contamination in the product may make the product unsafe to eat.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-13-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-11-2020",
-  "date": "2020-02-17",
-  "type": "",
-  "title": "Iceland recalls Vegetable Lasagne because it may contain pieces of plastic/rubber",
-  "product": "Iceland Vegetable Lasagne",
-  "reason": "This product may contain pieces of plastic/rubber which makes the product unsafe to eat.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-11-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }
