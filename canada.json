@@ -1,5 +1,27 @@
 [
  {
+  "id": "83127",
+  "date": "2026-12-29",
+  "type": "Food Recall (Class 2)",
+  "title": "Cadbury brand Dairy Milk Oreo Candy (treat size bar) recalled due to undeclared pistachio",
+  "product": "Dairy Milk Oreo Candy (treat size bar)",
+  "reason": "Tree nut",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83181",
+  "date": "2026-12-29",
+  "type": "Food Recall (Class 2)",
+  "title": "Farm Boy and King's Vegetarian brand Vegan Tikka Masala recalled due to undeclared peanut and sesame",
+  "product": "Vegan Tikka Masala",
+  "reason": "Peanut - Sesame seeds",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83051",
   "date": "2026-12-24",
   "type": "Food Recall (Class 1)",
