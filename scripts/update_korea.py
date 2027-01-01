@@ -39,7 +39,7 @@ COUNTRY = {
  '사모아':'Samoa','통가':'Tonga','바누아투':'Vanuatu','동티모르':'Timor-Leste','마셜제도':'Marshall Islands','괌':'Guam',
 }
 OFFICE_BASE = {'서울':'Seoul Office','경인':'Gyeongin Office','부산':'Busan Office','광주':'Gwangju Office','대전':'Daejeon Office','대구':'Daegu Office'}
-OFFICE_SUB = {
+OFFICE_SUB = {'김포': 'Gimpo', 
  '미추홀':'Michuhol','평택':'Pyeongtaek','광주':'Gwangju','용인':'Yongin','신항':'New Port','감천':'Gamcheon Port','감천항':'Gamcheon Port',
  '신선대':'Sinseondae','양산':'Yangsan','북항':'North Port','천안':'Cheonan','인천항':'Incheon Port','인천':'Incheon Port','항만':'Incheon Port',
 }
@@ -153,9 +153,23 @@ def country_en(ko):
     if ko and not re.search(r'[가-힣]', ko): return ko
     UNKNOWN.add('country:' + ko); return ko
 
+# products that the ministry lists without an English name
+KO_NAMES = {
+    '찹쌀 누룽지칩': 'Glutinous Rice Nurungji (Scorched Rice) Chips',
+    '짱구 개구리 1인 5종세트': 'Character Tableware 5-Piece Set',
+    '마라탕면': 'Malatang Noodles',
+    '마라짜사이': 'Mala Zha Cai (Pickled Mustard Stem)',
+    '사모사': 'Samosa',
+    '고추채장아찌': 'Pickled Shredded Chili Pepper',
+    '소프트 플라스크': 'Soft Flask',
+    '바삭 오징어 춘권말이': 'Crispy Squid Spring Rolls',
+}
+
 def title_en(en, ko):
     en = re.sub(r'\s+', ' ', en or '').strip()
-    if not en or re.search(r'[가-힣]', en): return ko
+    if not en or re.search(r'[가-힣]', en):
+        if ko not in KO_NAMES: UNKNOWN.add('name:' + ko)
+        return KO_NAMES.get(ko, ko)
     def fix(m):
         t = m.group(0)
         return t if re.search(r'\d', t) else t.capitalize()
