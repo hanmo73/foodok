@@ -14,7 +14,7 @@ COUNTRY = {'厄瓜多尔': 'Ecuador', '美国': 'United States', '俄罗斯': 'R
  '智利': 'Chile', '秘鲁': 'Peru', '土耳其': 'Turkey', '丹麦': 'Denmark', '荷兰': 'Netherlands', '沙特阿拉伯': 'Saudi Arabia', '委内瑞拉': 'Venezuela', '阿曼': 'Oman', '摩尔多瓦': 'Moldova',
  '蒙古': 'Mongolia', '玻利维亚': 'Bolivia', '老挝': 'Laos', '冰岛': 'Iceland', '格陵兰': 'Greenland', '阿富汗': 'Afghanistan', '乌兹别克斯坦': 'Uzbekistan', '吉尔吉斯斯坦': 'Kyrgyzstan',
  '斯里兰卡': 'Sri Lanka', '新加坡': 'Singapore', '乌克兰': 'Ukraine', '葡萄牙': 'Portugal', '奥地利': 'Austria', '爱尔兰': 'Ireland', '瑞典': 'Sweden', '埃及': 'Egypt', '墨西哥': 'Mexico', '南非': 'South Africa',
- '坦桑尼亚': 'Tanzania', '埃塞俄比亚': 'Ethiopia', '尼泊尔': 'Nepal', '匈牙利': 'Hungary', '保加利亚': 'Bulgaria', '格鲁吉亚': 'Georgia', '捷克': 'Czechia', '哥伦比亚': 'Colombia', '土库曼斯坦': 'Turkmenistan'}
+ '坦桑尼亚': 'Tanzania', '埃塞俄比亚': 'Ethiopia', '尼泊尔': 'Nepal', '匈牙利': 'Hungary', '保加利亚': 'Bulgaria', '格鲁吉亚': 'Georgia', '捷克': 'Czechia', '哥伦比亚': 'Colombia', '土库曼斯坦': 'Turkmenistan', '莫桑比克': 'Mozambique'}
 PORT = {'上海': 'Shanghai', '天津': 'Tianjin', '深圳': 'Shenzhen', '广州': 'Guangzhou', '厦门': 'Xiamen', '湛江': 'Zhanjiang', '福州': 'Fuzhou', '青岛': 'Qingdao', '成都': 'Chengdu', '哈尔滨': 'Harbin',
  '乌鲁木齐': 'Urumqi', '宁波': 'Ningbo', '南宁': 'Nanning', '杭州': 'Hangzhou', '南京': 'Nanjing', '大连': 'Dalian', '黄埔': 'Huangpu', '济南': 'Jinan', '重庆': 'Chongqing', '拱北': 'Gongbei', '海口': 'Haikou',
  '江门': 'Jiangmen', '汕头': 'Shantou', '武汉': 'Wuhan', '北京': 'Beijing', '呼和浩特': 'Hohhot', '郑州': 'Zhengzhou', '西安': "Xi'an", '昆明': 'Kunming', '长沙': 'Changsha', '合肥': 'Hefei', '石家庄': 'Shijiazhuang',
@@ -23,6 +23,10 @@ FI, ME, MI, CE, SU, AL, DR, CO, OI, NU, FR, HE, SA, HO, OT = ('Fish and seafood'
  'Coffee, tea and cocoa', 'Fats and oils', 'Nuts and seeds', 'Fruit and vegetables', 'Herbs and spices', 'Sauces and prepared food', 'Honey', 'Other food')
 # (HS code prefix, product name regex, English, category) - first match wins
 P = [
+ ('1901', '配方奶粉|配方乳粉', 'Infant and toddler formula', MI), ('0307|1605', '扇贝', 'Scallops', FI), ('2106', '调味酱', 'Sauces and seasonings', SA),
+ ('0306|1605', '海螯虾', 'Deep-sea prawns', FI), ('1605', '海参|刺参', 'Sea cucumber', FI), ('0308', '海胆', 'Sea urchin', FI), ('1602', '山羊', 'Cooked goat meat', ME), ('1602', '羊', 'Cooked sheep or goat meat', ME), ('0504', '猪', 'Pork intestines', ME),
+ ('0410', '燕窝', 'Bird nest', MI), ('0801', '巴西果', 'Brazil nuts', NU), ('0802|2008', '夏威夷果', 'Macadamia nuts', NU), ('0802|2008', '松子', 'Pine nuts', NU), ('2008', '巴旦木|扁桃', 'Almonds', NU), ('2008', '开心果', 'Pistachios', NU),
+ ('2008', '榴莲', 'Durian', FR), ('2008', '番石榴', 'Preserved guava', FR), ('2008', '奇异果|猕猴桃', 'Kiwifruit pulp', FR), ('2008', '椰子', 'Coconut product', NU), ('2007', '', 'Jams and fruit preparations', SA), ('2105', '', 'Ice cream', CE), ('3504', '豌豆', 'Pea protein', OT),
  ('0207|1602', '火鸡', 'Turkey meat', ME), ('0207|1602', '鸡爪|凤爪|鸡脚', 'Chicken feet', ME), ('0207', '翅', 'Chicken wings', ME), ('0207|160232', '', 'Chicken', ME),
  ('0201|0202|020610|02062|1602.*', '牛', 'Beef', ME), ('0201|0202', '', 'Beef', ME), ('0203|02063|02064', '', 'Pork', ME), ('0204', '', 'Lamb', ME), ('0504', '牛', 'Beef tripe', ME),
  ('03|1604|1605', '鱿鱼', 'Squid', FI), ('03|1605', '墨鱼', 'Cuttlefish', FI), ('03|1605', '虾', 'Shrimp', FI), ('03|1604', '鲑|三文鱼', 'Salmon', FI), ('03', '黄姑鱼|叫姑鱼', 'Croaker fish', FI), ('03', '鲳', 'Pomfret fish', FI), ('03', '贝', 'Clams', FI), ('03|1605', '海参', 'Sea cucumber', FI), ('03|1605', '蟹', 'Crab', FI),
@@ -40,7 +44,9 @@ P = [
 F = ' exceeds or fails Chinese standard'; D = ' does not meet standard'
 SPO, ADD, VET, LAB, REG, ANI, PAC, BAC, HM, CHE, COMP, PES, MYC = ('Spoilage and quality', 'Additives and colours', 'Veterinary drug residues', 'Labeling and documents', 'Not registered or not approved', 'Animal disease and parasites',
  'Packaging and shelf life', 'Bacteria and mold', 'Heavy metals', 'Chemical contaminants', 'Composition and nutrients', 'Pesticide residues', 'Mycotoxins')
-R = [('标签不合格', LAB, 'Label does not meet requirements'), ('货证不符', LAB, 'Goods do not match documents'), ('未按要求提供证书', LAB, 'Required certificate not provided'), ('境外食品生产企业注册', REG, 'Foreign producer not registered'), ('产品未获准入', REG, 'Product not approved for import'),
+R = [('呋喃唑酮', VET, 'Furazolidone (nitrofuran)' + F), ('胭脂红', ADD, 'Ponceau red dye' + F), ('酸性红', ADD, 'Acid red (carmoisine) dye' + F), ('亮蓝', ADD, 'Brilliant blue dye' + F), ('碱性嫩黄', CHE, 'Auramine O (industrial dye)' + F), ('山梨糖醇', ADD, 'Sorbitol' + F),
+ ('热变性蛋白', COMP, 'Heat-denatured protein (cooking check) does not meet China-Mongolia requirements'), ('烟酸', COMP, 'Niacin' + D), ('检出辅酶Q10', COMP, 'Coenzyme Q10 detected'), ('铝(?:不|检)', HM, 'Aluminium' + F), ('携带有害生物', ANI, 'Pests detected'), ('对于糖果的定义', COMP, 'Does not meet the Chinese standard definition of candy'),
+ ('标签不合格', LAB, 'Label does not meet requirements'), ('货证不符', LAB, 'Goods do not match documents'), ('未按要求提供证书', LAB, 'Required certificate not provided'), ('境外食品生产企业注册', REG, 'Foreign producer not registered'), ('产品未获准入', REG, 'Product not approved for import'),
  ('未获(?:检疫)?准入的', REG, 'Contains unapproved animal or plant ingredient'), ('新食品原料', REG, 'Unapproved novel food ingredient'), ('检出动物疫病', ANI, 'Animal disease detected'), ('寄生虫', ANI, 'Parasites detected'), ('感官检验', SPO, 'Sensory test (appearance, smell)' + F), ('污秽腐败', SPO, 'Spoiled or putrid'),
  ('产品霉变', BAC, 'Moldy product'), ('霉菌和酵母', BAC, 'Mold and yeast count' + F), ('霉菌', BAC, 'Mold count' + F), ('菌落总数', BAC, 'Total plate count' + F), ('大肠菌群', BAC, 'Coliforms' + F), ('沙门氏菌', BAC, 'Salmonella detected'), ('李斯特', BAC, 'Listeria detected'),
  ('挥发性盐基氮', SPO, 'Volatile basic nitrogen (spoilage)' + F), ('酸价', SPO, 'Acid value (rancidity)' + F), ('过氧化值', SPO, 'Peroxide value (rancidity)' + F), ('焦亚硫酸钠', ADD, 'Sodium metabisulfite' + F), ('二氧化硫', ADD, 'Sulfur dioxide' + F), ('磷酸', ADD, 'Phosphates' + F), ('山梨酸', ADD, 'Sorbic acid' + F), ('苯甲酸', ADD, 'Benzoic acid' + F),
