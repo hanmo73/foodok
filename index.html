@@ -398,7 +398,7 @@ footer p{margin:0 0 10px}
     <p style="margin-top:8px;line-height:1.9">Origin: <a href="/origin/vietnam/">Vietnam</a> &nbsp; <a href="/origin/china/">China</a> &nbsp; <a href="/origin/india/">India</a> &nbsp; <a href="/origin/turkey/">Turkey</a> &nbsp; <a href="/origin/thailand/">Thailand</a> &nbsp; <a href="/origin/indonesia/">Indonesia</a> &nbsp; <a href="/origin/south-korea/">South Korea</a> &nbsp; <a href="/origin/united-states/">United States</a> &nbsp; <a href="/origin/brazil/">Brazil</a> &nbsp; <a href="/origin/spain/">Spain</a> &nbsp; <a href="/origin/italy/">Italy</a> &nbsp; <a href="/origin/france/">France</a> &nbsp; <a href="/origin/poland/">Poland</a> &nbsp; <a href="/origin/egypt/">Egypt</a></p>
     <p style="margin-top:8px;line-height:1.9">Food: <a href="/product/chili-pepper/">Chili and pepper</a> &nbsp; <a href="/product/chili-powder/">Chili powder</a> &nbsp; <a href="/product/dried-chili/">Dried chili</a> &nbsp; <a href="/product/rice/">Rice</a> &nbsp; <a href="/product/shrimp/">Shrimp</a> &nbsp; <a href="/product/fish/">Fish</a> &nbsp; <a href="/product/peanuts/">Peanuts</a> &nbsp; <a href="/product/coffee/">Coffee</a> &nbsp; <a href="/product/tea/">Tea</a> &nbsp; <a href="/product/durian/">Durian</a> &nbsp; <a href="/product/mango/">Mango</a> &nbsp; <a href="/product/black-pepper/">Black pepper</a> &nbsp; <a href="/product/spices/">Spices</a> &nbsp; <a href="/product/honey/">Honey</a></p>
     <p style="margin-top:8px;line-height:1.9">Reason: <a href="/hazard/pesticide-residues/">Pesticide residues</a> &nbsp; <a href="/hazard/heavy-metals/">Heavy metals</a> &nbsp; <a href="/hazard/mycotoxins/">Mycotoxins</a> &nbsp; <a href="/hazard/bacteria-and-mold/">Bacteria and mold</a> &nbsp; <a href="/hazard/additives-and-colours/">Additives and colours</a> &nbsp; <a href="/hazard/veterinary-drug-residues/">Veterinary drug residues</a> &nbsp; <a href="/hazard/labeling-and-documents/">Labeling and documents</a></p>
-    <p style="margin-top:18px">© 2026 Food OK.org — Global Food Safety &amp; Risk Monitoring Initiative.</p>
+    <p style="margin-top:18px">© 2026<span id="yr"></span> Food OK.org — Global Food Safety &amp; Risk Monitoring Initiative.</p>
   </footer>
 </div>
 
@@ -574,6 +574,7 @@ footer p{margin:0 0 10px}
   /* China: one official page per month. A month that is not listed here opens the index page of all months. */
   var CN_BASE = "http://jckspj.customs.gov.cn/spj/";
   var CN_PAGE = {
+    "2026-11":"2026-12/29/article_2026122909562957882.html",
     "2026-10":"2026-12/03/article_2026120317592023886.html", "2026-09":"2026-10/20/article_2026102011164951097.html",
     "2026-08":"2026-09/20/article_2026092011143875549.html", "2026-07":"2026-09/01/article_2026090116381932979.html",
     "2026-06":"2026-07/16/article_2026071610360666332.html", "2026-05":"2026-06/22/article_2026062211314769471.html",
@@ -1113,6 +1114,9 @@ footer p{margin:0 0 10px}
 
   loadStats(); loadLead(); load(false); loadCoverage(); startWatch();
 })();
+
+/* Copyright years */
+(function(){ var y = new Date().getFullYear(); if(y>2026) document.getElementById("yr").textContent = "–"+y; })();
 
 /* Install on the Home Screen, and an offline copy */
 (function(){
