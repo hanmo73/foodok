@@ -1,5 +1,16 @@
 [
  {
+  "id": "FSA-PRIN-58-2026",
+  "date": "2026-12-31",
+  "type": "",
+  "title": "Luis Penalva recalls Chiquilin Mixed Peppercorns Grinder XL because of possible contamination with Abrus precatorius seeds",
+  "product": "Chiquilin XL Mixed Peppercorns Grinder",
+  "reason": "Physical contamination with Abrus precatorius seeds which makes it unsafe to eat.",
+  "url": "https://alerts.food.gov.uk/news-alerts/alert/fsa-prin-58-2026",
+  "country": "United Kingdom",
+  "source": "UK FSA"
+ },
+ {
   "id": "FSA-AA-64-2026",
   "date": "2026-12-30",
   "type": "",
@@ -10985,17 +10996,6 @@
   "product": "Name: Turtles Dark Chocolate with Sea Salt & Caramel",
   "reason": "Nuts (Hazelnuts)\nThis product contains hazelnuts making it a possible health risk for anyone with allergy to nuts.",
   "url": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-18-2020",
-  "country": "United Kingdom",
-  "source": "UK FSA"
- },
- {
-  "id": "FSA-PRIN-13-2020",
-  "date": "2020-02-19",
-  "type": "",
-  "title": "John West recalls Sardines in Tomato Sauce because of suspected bacterial contamination",
-  "product": "John West Sardines in Tomato Sauce",
-  "reason": "The presence of suspected bacterial contamination in the product may make the product unsafe to eat.",
-  "url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-13-2020",
   "country": "United Kingdom",
   "source": "UK FSA"
  }

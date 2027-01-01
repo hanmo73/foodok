@@ -1,5 +1,38 @@
 [
  {
+  "id": "83209",
+  "date": "2026-12-31",
+  "type": "Food Recall (Class 1)",
+  "title": "Pure Sesame Paste recalled due to undeclared peanut",
+  "product": "Pure Sesame Paste",
+  "reason": "Peanut",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/pure-sesame-paste-recalled-due-undeclared-peanut",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83219",
+  "date": "2026-12-31",
+  "type": "Food Recall (Class 1)",
+  "title": "Certain Hoof to Mouth Jerky Co. brand beef jerky products recalled due to undeclared milk, mustard and sulphites",
+  "product": "Certain Hoof to Mouth Jerky Co. brand beef jerky products",
+  "reason": "Milk - Mustard - Sulphites",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-hoof-mouth-jerky-co-brand-beef-jerky-products-recalled-due-undeclared-milk",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
+  "id": "83199",
+  "date": "2026-12-30",
+  "type": "Food Recall (Class 2)",
+  "title": "Fitcook Foodz brand La Squick Squick Poutine Sauce recalled due to undeclared soy",
+  "product": "La Squick Squick poutine sauce",
+  "reason": "Soy",
+  "url": "https://recalls-rappels.canada.ca/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy",
+  "country": "Canada",
+  "source": "Canada CFIA"
+ },
+ {
   "id": "83127",
   "date": "2026-12-29",
   "type": "Food Recall (Class 2)",
