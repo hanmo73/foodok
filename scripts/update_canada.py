@@ -1,8 +1,11 @@
+import http.client
 import json
+import time
 import urllib.request
 
 URL = "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json"
 OUT = "canada.json"
+WAITS = [30, 60, 120, 240]  # seconds to wait between attempts
 
 
 def clean(value):
@@ -11,10 +14,22 @@ def clean(value):
     return value.replace("\u200b", "").strip()
 
 
+def fetch():
+    for attempt in range(len(WAITS) + 1):
+        try:
+            req = urllib.request.Request(URL, headers={"User-Agent": "foodok.org"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return json.loads(resp.read().decode("utf-8-sig"))
+        # Connection, HTTP, cut-off download and bad JSON errors
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            print(f"Attempt {attempt + 1} failed: {e!r}", flush=True)
+            if attempt == len(WAITS):
+                raise
+            time.sleep(WAITS[attempt])
+
+
 def main():
-    req = urllib.request.Request(URL, headers={"User-Agent": "foodok.org"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        data = json.loads(resp.read().decode("utf-8-sig"))
+    data = fetch()
 
     rows = []
     for it in data:
